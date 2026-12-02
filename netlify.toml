@@ -1,0 +1,6 @@
+# Security, CSP (build-synced SHA-256), cache, and endpoint CORS headers
+# live in apps/web/public/_headers -> apps/web/dist/_headers (read by both
+# Cloudflare Pages and Netlify as the single source of truth).
+[build]
+  command = "bun run build"
+  publish = "apps/web/dist"

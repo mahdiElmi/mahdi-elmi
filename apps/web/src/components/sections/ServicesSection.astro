@@ -1,0 +1,122 @@
+---
+import { Icon } from "astro-icon/components";
+import type { PortfolioContent } from "../../data/portfolio";
+import SectionHeader from "../SectionHeader.astro";
+
+interface Props {
+	content: PortfolioContent;
+	isRtl: boolean;
+}
+
+const { content, isRtl } = Astro.props;
+const dirArrowIcon = isRtl ? "ph:arrow-left" : "ph:arrow-right";
+const metaLabelType = isRtl
+	? "text-xs font-medium"
+	: "font-mono text-xs font-medium uppercase tracking-[0.06em]";
+const metaLabelClass = `${metaLabelType} text-[var(--ink-3)]`;
+---
+
+<section id="services" class="border-t border-[var(--hairline)] py-9 sm:py-16 lg:py-20">
+	<div class="safe-x mx-auto max-w-[1160px]">
+		<SectionHeader
+			marginalia={content.servicesSection.marginalia}
+			title={content.servicesSection.title}
+			subtitle={content.servicesSection.subtitle}
+			isRtl={isRtl}
+		/>
+
+		<div class="mt-6 grid grid-cols-1 gap-px border-y border-[var(--hairline)] bg-[var(--hairline)] sm:mt-10 md:grid-cols-2">
+			{
+				content.servicesSection.items.map((cap) => (
+					<article class="flex flex-col bg-[var(--bg)] py-5 sm:py-6 md:odd:pe-8 md:even:ps-8">
+						<div class="reveal flex flex-1 flex-col justify-between">
+							<div>
+								<div class="flex items-baseline gap-2.5">
+									<span
+										class:list={[
+											"shrink-0 text-xs text-[var(--accent)] num-tabular",
+											isRtl ? "font-medium" : "font-mono",
+										]}
+									>
+										{cap.index}
+									</span>
+									<h3 class="text-[16px] font-medium text-[var(--ink-1)]">{cap.title}</h3>
+								</div>
+								<p
+									class:list={[
+										"text-pretty mt-1.5 text-sm text-[var(--ink-2)] sm:mt-2",
+										isRtl ? "leading-[1.82]" : "leading-[1.62]",
+									]}
+								>
+									{cap.description}
+								</p>
+							</div>
+
+							<dl class="mt-3.5 space-y-2.5 border-t border-[var(--hairline)] pt-3 sm:mt-4 sm:space-y-2 sm:pt-3.5">
+								<div
+									class:list={[
+										"grid grid-cols-1 gap-0.5 sm:items-baseline sm:gap-3 md:grid-cols-1 md:gap-0.5 lg:items-baseline lg:gap-3",
+										isRtl
+											? "sm:grid-cols-[5.5rem_1fr] lg:grid-cols-[5.5rem_1fr]"
+											: "sm:grid-cols-[7.75rem_1fr] lg:grid-cols-[7.75rem_1fr]",
+									]}
+								>
+									<dt class={metaLabelClass}>
+										{content.servicesSection.handoffHeading}
+									</dt>
+									<dd
+										class:list={[
+											"text-pretty text-xs text-[var(--ink-1)]/92 sm:text-[13px]",
+											isRtl ? "leading-[1.76]" : "leading-[1.52]",
+										]}
+									>
+										{cap.handoff}
+									</dd>
+								</div>
+								<div
+									class:list={[
+										"grid grid-cols-1 gap-0.5 sm:items-baseline sm:gap-3 md:grid-cols-1 md:gap-0.5 lg:items-baseline lg:gap-3",
+										isRtl
+											? "sm:grid-cols-[5.5rem_1fr] lg:grid-cols-[5.5rem_1fr]"
+											: "sm:grid-cols-[7.75rem_1fr] lg:grid-cols-[7.75rem_1fr]",
+									]}
+								>
+									<dt class={metaLabelClass}>{content.servicesSection.proofHeading}</dt>
+									<dd class="flex flex-wrap items-center gap-x-2.5 gap-y-3 sm:pointer-fine:gap-y-1">
+										<a
+											href={cap.proofHref}
+											class="inline-link pressable -my-1.5 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-[var(--ink-1)] sm:pointer-fine:my-0 sm:pointer-fine:min-h-0"
+										>
+											<span>{cap.proofProject}</span>
+											<Icon
+												name={dirArrowIcon}
+												class="inline-link-arrow-x h-3.5 w-3.5 text-[var(--accent)]"
+												aria-hidden="true"
+											/>
+										</a>
+										{cap.secondaryProofProject && cap.secondaryProofHref && (
+											<>
+												<span class="text-xs text-[var(--ink-4)]" aria-hidden="true">·</span>
+												<a
+													href={cap.secondaryProofHref}
+													class="inline-link pressable -my-1.5 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-[var(--ink-1)] sm:pointer-fine:my-0 sm:pointer-fine:min-h-0"
+												>
+													<span>{cap.secondaryProofProject}</span>
+													<Icon
+														name={dirArrowIcon}
+														class="inline-link-arrow-x h-3.5 w-3.5 text-[var(--accent)]"
+														aria-hidden="true"
+													/>
+												</a>
+											</>
+										)}
+									</dd>
+								</div>
+							</dl>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

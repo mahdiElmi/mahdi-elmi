@@ -1,0 +1,136 @@
+---
+import { Icon } from "astro-icon/components";
+import type { PortfolioContent } from "../data/portfolio";
+
+interface Props {
+	content: PortfolioContent;
+	isRtl: boolean;
+}
+
+const { content, isRtl } = Astro.props;
+const extArrowIcon = isRtl ? "ph:arrow-up-left" : "ph:arrow-up-right";
+const prevIcon = isRtl ? "ph:caret-right" : "ph:caret-left";
+const nextIcon = isRtl ? "ph:caret-left" : "ph:caret-right";
+---
+
+{/* Archival Full-Resolution Screenshot Inspection Dialog (zero SSR src, prev/next, swipe, 1:1 pan/zoom) */}
+<dialog
+	id="media-lightbox"
+	class="media-lightbox"
+	aria-labelledby="media-lightbox-title"
+	data-load-error={content.workSection.loadErrorLabel}
+	data-initial-load-error={content.workSection.initialLoadErrorLabel}
+>
+	<div class="flex max-h-[calc(100dvh-1.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex-col">
+		<div class="shrink-0 border-b border-[var(--hairline)] px-4 py-2.5 sm:px-5 sm:py-3">
+			<div class="flex items-center justify-between gap-3">
+				<div class="min-w-0">
+					<p id="media-lightbox-title" data-lb-title class="truncate text-sm font-medium text-[var(--ink-1)]"></p>
+					<p data-lb-caption-wrap class="mt-0.5 hidden truncate font-mono text-xs text-[var(--ink-2)] sm:block">
+						<bdi dir={isRtl ? "rtl" : "ltr"} data-lb-caption-text></bdi>
+					</p>
+				</div>
+
+				<div class="flex shrink-0 items-center gap-2">
+					<a
+						data-lb-live
+						hidden
+						target="_blank"
+						rel="noopener noreferrer"
+						data-visit-label={content.workSection.visitLabel}
+						data-live-short={content.workSection.liveShortLabel}
+						class="surface-ring btn-secondary-elevated pressable inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-[var(--surface-elevated)] px-3 text-xs font-medium text-[var(--ink-1)] sm:pointer-fine:h-9"
+					>
+						<span class="sm:hidden">{content.workSection.liveShortLabel}</span>
+						<span data-lb-live-prefix class="hidden text-[var(--ink-3)] sm:inline" hidden></span>
+						<span data-lb-live-sep class="hidden text-[var(--ink-4)] sm:inline" aria-hidden="true" hidden>·</span>
+						<bdi dir="ltr" data-lb-live-domain class="hidden font-mono sm:inline"></bdi>
+						<span class="sr-only" data-lb-live-context></span>
+						<Icon name={extArrowIcon} class="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+					</a>
+					<button
+						type="button"
+						data-lb-zoom
+						aria-pressed="false"
+						data-label-in={content.workSection.zoomInLabel}
+						data-label-out={content.workSection.zoomOutLabel}
+						aria-label={content.workSection.zoomInLabel}
+						title={content.workSection.zoomInLabel}
+						class="surface-ring btn-secondary-elevated pressable inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg bg-[var(--surface-elevated)] text-[var(--ink-1)] sm:pointer-fine:h-9 sm:pointer-fine:w-9"
+					>
+						<Icon name="ph:magnifying-glass-plus" data-lb-zoom-in-icon class="h-4 w-4" aria-hidden="true" />
+						<Icon name="ph:magnifying-glass-minus" data-lb-zoom-out-icon class="hidden h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+					</button>
+					<button
+						type="button"
+						data-lb-close
+						aria-label={content.workSection.closeLightboxLabel}
+						class="surface-ring btn-secondary-elevated pressable inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg bg-[var(--surface-elevated)] text-[var(--ink-1)] sm:pointer-fine:h-9 sm:pointer-fine:w-9"
+					>
+						<Icon name="ph:x" is:inline class="h-4 w-4" aria-hidden="true" />
+					</button>
+				</div>
+			</div>
+			<p data-lb-caption-mobile-wrap class="mt-1.5 truncate font-mono text-xs text-[var(--ink-2)] sm:hidden">
+				<bdi dir={isRtl ? "rtl" : "ltr"} data-lb-caption-mobile-text></bdi>
+			</p>
+			<p class="sr-only" aria-live="polite" data-lb-live-status></p>
+		</div>
+
+		<div
+			data-lb-stage
+			role="region"
+			aria-label={content.workSection.canvasLabel}
+			dir="ltr"
+			class="flex min-h-[min(220px,42dvh)] flex-1 overflow-auto bg-[var(--plate-canvas)] p-3 focus-visible:outline-offset-[-2px] sm:p-5"
+		>
+			<div data-lb-frame class="image-frame m-auto min-w-0 max-w-full rounded-[8px] bg-[var(--surface)]/60">
+				<img
+					data-lb-img
+					alt=""
+					decoding="async"
+					class="project-img block h-auto max-h-[min(74dvh,calc(100dvh-10.5rem))] w-auto max-w-full cursor-zoom-in rounded-[8px] object-contain"
+				/>
+			</div>
+			<div
+				data-lb-fallback
+				hidden
+				dir={content.dir}
+				class="m-auto flex max-w-md flex-col items-center gap-3 px-4 py-8 text-center"
+			>
+				<Icon name="ph:image-broken" class="h-7 w-7 text-[var(--ink-3)]" aria-hidden="true" />
+				<p data-lb-fallback-text class="text-sm text-[var(--ink-2)]"></p>
+				<a
+					data-lb-fallback-link
+					hidden
+					target="_blank"
+					rel="noopener noreferrer"
+					class="surface-ring btn-secondary-elevated pressable inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--surface-elevated)] px-3.5 text-xs font-medium text-[var(--ink-1)] sm:pointer-fine:min-h-9"
+				>
+					<span>{content.workSection.openDirectLabel}</span>
+					<Icon name={extArrowIcon} class="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+				</a>
+			</div>
+		</div>
+
+		<div data-lb-footer class="flex shrink-0 items-center justify-center gap-2 border-t border-[var(--hairline)] px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:gap-3 sm:px-5">
+			<button
+				type="button"
+				data-lb-prev
+				aria-label={content.workSection.prevFrameLabel}
+				class="surface-ring btn-secondary-elevated pressable hidden h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[var(--surface-elevated)] text-[var(--ink-1)] sm:inline-flex sm:pointer-fine:h-9 sm:pointer-fine:w-9"
+			>
+				<Icon name={prevIcon} class="h-4 w-4" aria-hidden="true" />
+			</button>
+			<div data-lb-tabs class="segmented-track min-w-0 max-w-full overflow-x-auto" role="group"></div>
+			<button
+				type="button"
+				data-lb-next
+				aria-label={content.workSection.nextFrameLabel}
+				class="surface-ring btn-secondary-elevated pressable hidden h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[var(--surface-elevated)] text-[var(--ink-1)] sm:inline-flex sm:pointer-fine:h-9 sm:pointer-fine:w-9"
+			>
+				<Icon name={nextIcon} class="h-4 w-4" aria-hidden="true" />
+			</button>
+		</div>
+	</div>
+</dialog>

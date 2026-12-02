@@ -1,0 +1,22 @@
+---
+import "../../styles/fonts-fa.css";
+import estedad500Url from "@fontsource/estedad/files/estedad-arabic-500-normal.woff2?url";
+import estedad700Url from "@fontsource/estedad/files/estedad-arabic-700-normal.woff2?url";
+import ibmPlexSansLatinUrl from "@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url";
+import vazirmatnArabicUrl from "@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url";
+import PortfolioPage from "../../components/PortfolioPage.astro";
+import { PORTFOLIO_CONTENT } from "../../data/portfolio";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const content = PORTFOLIO_CONTENT.fa;
+const preloadFonts = [
+	estedad500Url,
+	estedad700Url,
+	vazirmatnArabicUrl,
+	ibmPlexSansLatinUrl,
+];
+---
+
+<BaseLayout content={content} preloadFonts={preloadFonts}>
+	<PortfolioPage content={content} />
+</BaseLayout>

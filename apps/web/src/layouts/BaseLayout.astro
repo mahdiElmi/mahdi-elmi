@@ -1,0 +1,135 @@
+---
+import "../styles/fonts-shared.css";
+import "../styles/global.css";
+import { DEFAULT_SITE_ORIGIN, type PortfolioContent } from "../data/portfolio";
+
+interface Props {
+	content: PortfolioContent;
+	preloadFonts?: string[];
+}
+
+const { content, preloadFonts = [] } = Astro.props;
+const siteOrigin = Astro.site
+	? Astro.site.toString().replace(/\/$/, "")
+	: DEFAULT_SITE_ORIGIN;
+const canonicalUrl =
+	content.locale === "en" ? `${siteOrigin}/` : `${siteOrigin}/fa/`;
+const enUrl = `${siteOrigin}/`;
+const faUrl = `${siteOrigin}/fa/`;
+const ogImageUrl =
+	content.locale === "fa"
+		? `${siteOrigin}/og-card-fa.png`
+		: `${siteOrigin}/og-card.png`;
+
+const sysIds = content.systemsSection.items.map((item) => item.id);
+
+const personJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: content.locale === "fa" ? "مهدی علمی" : "Mahdi Elmi",
+	alternateName: content.locale === "fa" ? "Mahdi Elmi" : "مهدی علمی",
+	jobTitle:
+		content.locale === "fa"
+			? "مهندس نرم‌افزار فول‌استک و موبایل"
+			: "Full-Stack and Mobile Software Engineer",
+	inLanguage: content.locale,
+	url: canonicalUrl,
+	email: `mailto:${content.brand.email}`,
+	sameAs: [content.brand.githubUrl, content.brand.linkedinUrl],
+	knowsLanguage: ["Persian", "English"],
+	address: {
+		"@type": "PostalAddress",
+		addressLocality: content.locale === "fa" ? "اصفهان" : "Isfahan",
+		addressCountry: "IR",
+	},
+};
+---
+
+<!doctype html>
+<html lang={content.locale} dir={content.dir}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+		/>
+		<meta name="theme-color" content="#0b0d0d" />
+		<title>{content.meta.title}</title>
+		<meta name="description" content={content.meta.description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="fa" href={faUrl} />
+		<link rel="alternate" hreflang="x-default" href={enUrl} />
+		<link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt" />
+		<link rel="alternate" type="application/json" title="Career JSON" href="/career.json" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		{preloadFonts.map((href) => (
+			<link rel="preload" as="font" type="font/woff2" href={href} crossorigin="anonymous" />
+		))}
+
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={content.meta.title} />
+		<meta property="og:description" content={content.meta.description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:locale" content={content.meta.ogLocale} />
+		<meta
+			property="og:locale:alternate"
+			content={content.locale === "fa" ? "en_US" : "fa_IR"}
+		/>
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={content.meta.ogImageAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={content.meta.title} />
+		<meta name="twitter:description" content={content.meta.description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+		<meta name="twitter:image:alt" content={content.meta.ogImageAlt} />
+
+		<script is:inline define:vars={{ sysIds }}>
+			(() => {
+				const root = document.documentElement;
+				const hash = location.hash.slice(1);
+				root.classList.add("js-boot", "js-collapse-init");
+				let bootHashStyle = null;
+				if (sysIds.includes(hash)) {
+					bootHashStyle = document.createElement("style");
+					bootHashStyle.id = "boot-hash-open";
+					bootHashStyle.textContent = `html.js-collapse-init:not(.sys-ready) #${hash} .sys-panel{display:block}`;
+					document.head.appendChild(bootHashStyle);
+				}
+				const clearBoot = () => {
+					if (!root.classList.contains("sys-ready")) {
+						root.classList.remove("js-collapse-init");
+						bootHashStyle?.remove();
+						for (const p of document.querySelectorAll(".sys-panel[hidden]")) {
+							p.removeAttribute("hidden");
+						}
+					}
+					if (!root.classList.contains("ui-ready")) {
+						root.classList.remove("js-boot");
+					}
+				};
+				window.addEventListener(
+					"error",
+					(e) => {
+						if (e.target && e.target.tagName === "SCRIPT") clearBoot();
+					},
+					true,
+				);
+				window.setTimeout(clearBoot, 4500);
+			})();
+		</script>
+
+		<script
+			is:inline
+			type="application/ld+json"
+			set:html={JSON.stringify(personJsonLd).replace(/</g, "\\u003c")}
+		/>
+	</head>
+	<body class="min-h-[100dvh]">
+		<slot />
+		<script src="../scripts/portfolio.ts"></script>
+	</body>
+</html>

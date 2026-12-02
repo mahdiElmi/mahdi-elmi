@@ -1,0 +1,291 @@
+---
+import { Icon } from "astro-icon/components";
+import type { ArchitecturePlateCopy } from "../data/portfolio";
+
+interface Props {
+	copy: ArchitecturePlateCopy;
+	isRtl: boolean;
+}
+
+const { copy, isRtl } = Astro.props;
+const listLeadClass = isRtl
+	? "mt-1.5 space-y-1 text-xs leading-[1.76] text-[var(--ink-2)] sm:mt-2 sm:space-y-1.5 sm:text-[13px] sm:leading-[1.8]"
+	: "mt-1.5 space-y-1 text-xs leading-[1.52] text-[var(--ink-2)] sm:mt-2 sm:text-[13px] sm:leading-[1.58]";
+const dotOffsetClass = isRtl
+	? "mt-[0.55rem] sm:mt-[0.62rem]"
+	: "mt-[0.42rem] sm:mt-[0.46rem]";
+const metaSizeClass = "text-xs";
+const splitStage = (raw: string) => {
+	const sep = raw.indexOf(" · ");
+	if (sep === -1) return { code: "", name: raw };
+	return { code: raw.slice(0, sep), name: raw.slice(sep + 3) };
+};
+const ingestTitle = splitStage(copy.stageIngestTitle);
+const semanticTitle = splitStage(copy.stageSemanticTitle);
+const visionTitle = splitStage(copy.stageVisionTitle);
+const outputTitle = splitStage(copy.stageOutputTitle);
+---
+
+<figure
+	class="flex h-full flex-col justify-between sm:rounded-[14px] sm:border sm:border-transparent sm:bg-[var(--surface)] sm:p-1.5 sm:shadow-[var(--shadow-border)]"
+	aria-label={copy.eyebrow}
+>
+	<div
+		class="flex h-full flex-col justify-between rounded-[12px] border border-[var(--hairline-strong)] bg-[var(--plate-inner)] p-2.5 sm:content-image sm:rounded-[8px] sm:border-0 sm:p-3.5"
+	>
+		{/* Plate Header + Dominant Privacy Takeaway (full-contrast labels, clear visual lead) */}
+		<div class="border-b border-[var(--hairline)] pb-2 sm:pb-2.5">
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<span
+					class:list={[
+						metaSizeClass,
+						"font-medium text-[var(--ink-3)]",
+						!isRtl && "font-mono tracking-[0.08em]",
+					]}
+				>
+					{copy.eyebrow}
+				</span>
+				<span
+					class:list={[
+						metaSizeClass,
+						"text-[var(--ink-3)]",
+						!isRtl && "font-mono",
+					]}
+				>
+					{copy.deploymentTag}
+				</span>
+			</div>
+			<p
+				class:list={[
+					"mt-1.5 flex items-start gap-2 text-[13px] font-medium text-[var(--ink-1)] sm:mt-2 sm:text-sm",
+					isRtl ? "leading-[1.7]" : "leading-[1.45]",
+				]}
+			>
+				<span
+					class:list={[
+						"h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]",
+						dotOffsetClass,
+					]}
+					aria-hidden="true"
+				></span>
+				<span>{copy.takeaway}</span>
+			</p>
+		</div>
+
+		{/* Precision Pipeline Topology with Explicit External vs Local VPS Trust Boundary */}
+		<div class="my-1.5 sm:my-2">
+			{/* Stage 01: Ingestion */}
+			<div class="relative rounded-[6px] border border-[var(--hairline)] bg-[var(--surface)] p-2 sm:p-3">
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<p class="flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--ink-1)]">
+						<Icon name="ph:upload-simple" class="h-3.5 w-3.5 shrink-0 text-[var(--ink-3)]" aria-hidden="true" />
+						{ingestTitle.code && (
+							<>
+								<span class:list={["text-xs text-[var(--ink-3)] num-tabular", !isRtl && "font-mono"]}>
+									{ingestTitle.code}
+								</span>
+								<span class="text-xs text-[var(--ink-4)]" aria-hidden="true">·</span>
+							</>
+						)}
+						<span>{ingestTitle.name}</span>
+					</p>
+					<span class:list={[metaSizeClass, "text-[var(--ink-3)]", !isRtl && "font-mono"]}>
+						{copy.stageIngestSub}
+					</span>
+				</div>
+				<ul class={listLeadClass}>
+					{copy.stageIngestSpecs.map((spec) => (
+						<li class="flex items-start gap-2">
+							<span
+								class:list={[dotOffsetClass, "h-1 w-1 shrink-0 rounded-full bg-[var(--ink-4)]"]}
+								aria-hidden="true"
+							></span>
+							<span>{spec}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			{/* Desktop Grid-Aligned Split Bus (compact h-6 keeps Plate 04 vertically balanced with left text) */}
+			<div class="relative hidden h-6 grid-cols-2 gap-3 sm:grid" aria-hidden="true">
+				<span class="absolute top-0 left-1/2 h-3 w-px -translate-x-1/2 bg-[var(--plate-wire)]"></span>
+				<div class="relative h-full">
+					<span class="absolute top-3 start-1/2 end-[-6px] h-px bg-[var(--plate-wire)]"></span>
+					<span class="absolute top-3 bottom-0 start-1/2 w-px -translate-x-1/2 bg-[var(--plate-wire)] rtl:translate-x-1/2"></span>
+					<span class="absolute bottom-0 start-1/2 z-10 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[var(--ink-2)] ring-2 ring-[var(--plate-inner)] rtl:translate-x-1/2"></span>
+				</div>
+				<div class="relative h-full">
+					<span class="absolute top-3 start-[-6px] end-1/2 h-px bg-[var(--accent-wire)]"></span>
+					<span class="absolute top-3 bottom-0 end-1/2 w-px translate-x-1/2 bg-[var(--accent-wire)] rtl:-translate-x-1/2"></span>
+					<span class="absolute bottom-0 end-1/2 z-10 h-1.5 w-1.5 translate-x-1/2 rounded-full bg-[var(--accent)] ring-2 ring-[var(--plate-inner)] rtl:-translate-x-1/2"></span>
+				</div>
+			</div>
+
+			{/* Mobile Continuous Flush Stem + Group Label (zero vertical air gaps, 12px floor) */}
+			<div class="ms-2.5 flex items-stretch gap-2.5 sm:hidden">
+				<div class="w-px shrink-0 bg-[var(--plate-wire)]" aria-hidden="true"></div>
+				<p
+					class:list={[
+						"py-1.5 text-xs font-medium text-[var(--ink-3)]",
+						!isRtl && "font-mono uppercase tracking-[0.06em]",
+					]}
+				>
+					{copy.parallelGroupLabel}
+				</p>
+			</div>
+
+			{/* Stage 02: Explicit Responsibility & Trust Boundary Split (shared neutral mobile spine proves both 02A & 02B converge into 03) */}
+			<div class="ms-2.5 ps-3.5 sm:ms-0 sm:ps-0">
+				<div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-3">
+					{/* 02A: External API Semantic Path */}
+					<div class="relative flex flex-col justify-between rounded-[6px] border border-[var(--hairline)] bg-[var(--surface)] p-2 sm:p-3">
+						<span aria-hidden="true" class="pointer-events-none absolute -top-px bottom-[-7px] -start-[15px] w-px bg-[var(--plate-wire)] sm:hidden"></span>
+						<span aria-hidden="true" class="pointer-events-none absolute top-5 -start-[15px] h-px w-[15px] bg-[var(--plate-wire)] sm:hidden"></span>
+						<div>
+							<div class="flex flex-wrap items-center justify-between gap-1.5">
+								<p class="flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--ink-1)]">
+									<Icon name="ph:sparkle" class="h-3.5 w-3.5 shrink-0 text-[var(--ink-3)]" aria-hidden="true" />
+									{semanticTitle.code && (
+										<>
+											<span class:list={["text-xs text-[var(--ink-3)] num-tabular", !isRtl && "font-mono"]}>
+												{semanticTitle.code}
+											</span>
+											<span class="text-xs text-[var(--ink-4)]" aria-hidden="true">·</span>
+										</>
+									)}
+									<span>{semanticTitle.name}</span>
+								</p>
+							</div>
+							<p class:list={["mt-1 text-[var(--ink-3)]", metaSizeClass, !isRtl && "font-mono"]}>
+								{copy.stageSemanticSub}
+							</p>
+							<ul class={listLeadClass}>
+								{copy.stageSemanticSpecs.map((spec) => (
+									<li class="flex items-start gap-2">
+										<span
+											class:list={[dotOffsetClass, "h-1 w-1 shrink-0 rounded-full bg-[var(--ink-4)]"]}
+											aria-hidden="true"
+										></span>
+										<span>{spec}</span>
+									</li>
+								))}
+							</ul>
+						</div>
+						<p
+							class:list={[
+								metaSizeClass,
+								"mt-2 border-t border-[var(--hairline)] pt-1.5 text-[var(--ink-3)] sm:mt-2.5 sm:pt-2",
+								!isRtl && "font-mono",
+							]}
+						>
+							{copy.stageSemanticBoundary}
+						</p>
+					</div>
+
+					{/* 02B: Local VPS Biometrics Enclosure (elevated dashed celadon privacy boundary + single trust-boundary lock seal) */}
+					<div class="relative flex flex-col justify-between rounded-[6px] border border-dashed border-[var(--accent-boundary)] bg-[var(--accent-surface)] p-2 sm:p-3">
+						<span aria-hidden="true" class="pointer-events-none absolute -top-px -bottom-px -start-[15px] w-px bg-[var(--plate-wire)] sm:hidden"></span>
+						<span aria-hidden="true" class="pointer-events-none absolute top-5 -start-[15px] h-px w-[15px] bg-[var(--accent-boundary)] sm:hidden"></span>
+						<div>
+							<p class="flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--ink-1)]">
+								<Icon name="ph:shield-check" class="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+								{visionTitle.code && (
+									<>
+										<span class:list={["text-xs text-[var(--accent)] num-tabular", !isRtl && "font-mono"]}>
+											{visionTitle.code}
+										</span>
+										<span class="text-xs text-[var(--ink-4)]" aria-hidden="true">·</span>
+									</>
+								)}
+								<span>{visionTitle.name}</span>
+							</p>
+							<div class="meta-list-wrap mt-1">
+								<ul class="meta-list font-mono text-xs text-[var(--ink-3)]">
+									{copy.stageVisionSub.split(" · ").map((tech) => (
+										<li><bdi dir="ltr">{tech}</bdi></li>
+									))}
+								</ul>
+							</div>
+							<ul class={listLeadClass}>
+								{copy.stageVisionSpecs.map((spec) => (
+									<li class="flex items-start gap-2">
+										<span
+											class:list={[dotOffsetClass, "h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]"]}
+											aria-hidden="true"
+										></span>
+										<span>{spec}</span>
+									</li>
+								))}
+							</ul>
+						</div>
+						<p
+							class:list={[
+								metaSizeClass,
+								"mt-2 flex items-center gap-1.5 border-t border-[var(--accent-line)] pt-1.5 font-medium text-[var(--accent-hover)] sm:mt-2.5 sm:pt-2",
+								!isRtl && "font-mono",
+							]}
+						>
+							<Icon name="ph:lock-simple" class="h-3 w-3 shrink-0" aria-hidden="true" />
+							<span>{copy.stageVisionBadge}</span>
+						</p>
+					</div>
+				</div>
+			</div>
+
+			{/* Desktop Grid-Aligned Converge Bus (compact h-6 matching split bus) */}
+			<div class="relative hidden h-6 grid-cols-2 gap-3 sm:grid" aria-hidden="true">
+				<div class="relative h-full">
+					<span class="absolute top-0 h-3 start-1/2 w-px -translate-x-1/2 bg-[var(--plate-wire)] rtl:translate-x-1/2"></span>
+					<span class="absolute top-3 start-1/2 end-[-6px] h-px bg-[var(--plate-wire)]"></span>
+				</div>
+				<div class="relative h-full">
+					<span class="absolute top-0 h-3 end-1/2 w-px translate-x-1/2 bg-[var(--accent-wire)] rtl:-translate-x-1/2"></span>
+					<span class="absolute top-3 start-[-6px] end-1/2 h-px bg-[var(--accent-wire)]"></span>
+				</div>
+				<span class="absolute top-3 bottom-0 left-1/2 w-px -translate-x-1/2 bg-[var(--accent-wire)]"></span>
+				<span class="absolute bottom-0 left-1/2 z-10 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[var(--accent)] ring-2 ring-[var(--plate-inner)]"></span>
+			</div>
+
+			{/* Mobile Shared Merge Exit Stem (flush from neutral parallel spine into Stage 03) */}
+			<div class="ms-2.5 flex justify-start sm:hidden" aria-hidden="true">
+				<div class="relative h-3 w-2">
+					<span class="absolute top-0 bottom-0 start-0 w-px bg-[var(--plate-wire)]"></span>
+					<span class="absolute bottom-[-3px] start-[-2.5px] z-10 h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+				</div>
+			</div>
+
+			{/* Stage 03: Output */}
+			<div class="relative rounded-[6px] border border-[var(--hairline)] bg-[var(--surface)] p-2 sm:p-3">
+				<p class="flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--ink-1)]">
+					<Icon name="ph:images" class="h-3.5 w-3.5 shrink-0 text-[var(--ink-3)]" aria-hidden="true" />
+					{outputTitle.code && (
+						<>
+							<span class:list={["text-xs text-[var(--ink-3)] num-tabular", !isRtl && "font-mono"]}>
+								{outputTitle.code}
+							</span>
+							<span class="text-xs text-[var(--ink-4)]" aria-hidden="true">·</span>
+						</>
+					)}
+					<span>{outputTitle.name}</span>
+				</p>
+				<ul class={listLeadClass}>
+					{copy.stageOutputSpecs.map((spec) => (
+						<li class="flex items-start gap-2">
+							<span
+								class:list={[dotOffsetClass, "h-1 w-1 shrink-0 rounded-full bg-[var(--ink-4)]"]}
+								aria-hidden="true"
+							></span>
+							<span>{spec}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+
+		{/* Bottom Operational Colophon */}
+		<div class="flex flex-col items-start gap-1 border-t border-[var(--hairline)] pt-2 text-[var(--ink-3)] sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+			<span class:list={[metaSizeClass, !isRtl && "font-mono"]}>{copy.footerLeft}</span>
+			<span class="font-mono text-xs" dir="ltr">{copy.footerRight}</span>
+		</div>
+	</div>
+</figure>

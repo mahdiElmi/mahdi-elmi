@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رزومه مهدی علمی - مهندس نرم‌افزار فول‌استک و موبایل</title>
+  <style>
+    /* FONT_FACES_INJECTED_BY_BUILD_SCRIPT */
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #526071;
+      --accent: #0f4c5c;
+      --rule: #d8e0e8;
+    }
+
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: "Vazirmatn Variable", "IBM Plex Sans Variable", Tahoma, sans-serif;
+      font-size: 8.3pt;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 10.5mm 13.5mm 10mm 13.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "IBM Plex Sans Variable", "Vazirmatn Variable", sans-serif;
+      font-size: 7.9pt;
+    }
+
+    .mono-link {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 7.3pt;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    header {
+      border-bottom: 1.5pt solid var(--ink);
+      padding-bottom: 6pt;
+      margin-bottom: 6.5pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12pt;
+    }
+
+    .name-block h1 {
+      font-size: 18pt;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .name-block .role {
+      font-size: 9.2pt;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 2pt;
+    }
+
+    .contact {
+      text-align: left;
+      direction: ltr;
+      font-size: 7.7pt;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      font-family: "IBM Plex Sans Variable", "Vazirmatn Variable", sans-serif;
+    }
+
+    .contact a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .contact .sep {
+      color: #94a3b8;
+      margin: 0 3.5pt;
+    }
+
+    .contact .fa-loc {
+      font-family: "Vazirmatn Variable", sans-serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    section {
+      margin-bottom: 6.5pt;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 0.75pt solid var(--rule);
+      padding-bottom: 1.8pt;
+      margin-bottom: 4pt;
+    }
+
+    .summary {
+      font-size: 8.2pt;
+      color: var(--ink-secondary);
+      line-height: 1.54;
+    }
+
+    .entry {
+      margin-bottom: 5.5pt;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      margin-bottom: 1.8pt;
+    }
+
+    .entry-title {
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-org {
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .entry-meta {
+      font-size: 7.4pt;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    ul.bullets {
+      list-style: none;
+      padding-right: 0;
+    }
+
+    ul.bullets li {
+      position: relative;
+      padding-right: 9pt;
+      margin-bottom: 2pt;
+      color: var(--ink-secondary);
+      font-size: 8pt;
+      line-height: 1.48;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.bullets li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    ul.bullets li strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 98pt 1fr;
+      row-gap: 2.5pt;
+      column-gap: 8pt;
+      font-size: 7.95pt;
+      line-height: 1.48;
+    }
+
+    .skill-cat {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .skill-val {
+      color: var(--ink-secondary);
+      text-align: right;
+    }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 8pt;
+      color: var(--ink-secondary);
+    }
+
+    .edu-row strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="name-block">
+        <h1>مهدی علمی</h1>
+        <div class="role">مهندس نرم‌افزار فول‌استک و موبایل</div>
+      </div>
+      <div class="contact">
+        <div>
+          <a href="mailto:mahdi.azim.elmi@gmail.com">mahdi.azim.elmi@gmail.com</a>
+          <span class="sep">|</span>
+          <a href="https://mahdi-elmi.pages.dev/fa/">mahdi-elmi.pages.dev/fa/</a>
+        </div>
+        <div>
+          <a href="https://github.com/mahdiElmi">github.com/mahdiElmi</a>
+          <span class="sep">|</span>
+          <a href="https://www.linkedin.com/in/mahdi-elmi">linkedin.com/in/mahdi-elmi</a>
+          <span class="sep">|</span>
+          <span class="fa-loc">اصفهان (دورکاری)</span>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>خلاصه حرفه‌ای</h2>
+      <p class="summary">
+        مهندس نرم‌افزار فول‌استک و موبایل با تجربه طراحی، پیاده‌سازی و استقرار کامل اپلیکیشن‌های وب، موبایل <span class="ltr">iOS/Android</span>، سیستم‌های اتوماسیون و هوش مصنوعی و زیرساخت‌های خودمیزبان (<span class="ltr">Docker / VPS</span>). مسلط به تحویل پروژه‌های پیچیده از معماری تا تست خودکار و انتشار نهایی در همکاری‌های پروژه‌ای، فریلنسری و تیم‌های محصول با جریان‌های مهندسی مدرن مبتنی بر هوش مصنوعی.
+      </p>
+    </section>
+
+    <section>
+      <h2>سوابق کاری</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">مهندس فول‌استک و موبایل (قراردادی) <span class="entry-org">/ تیم دیبینو (Dibino)</span></div>
+          <div class="entry-meta">دورکاری · مهر ۱۴۰۴ – اکنون</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            <strong>برندسنتر (اپ موبایل، پنل ادمین و وب‌سایت — عملیاتی):</strong> توسعه کامل اپلیکیشن <span class="ltr">iOS/Android</span> با <span class="ltr">React Native / Expo</span> (کیف پول چندارزی، خرید و استرداد بلیط، دنبال‌کردن هنرمندان، یادآور رویداد و ورود اپل/گوگل). بازطراحی پنل ادمین <span class="ltr">React / NestJS / MongoDB</span> به <span class="ltr">shadcn / Tailwind v4</span>، افزودن رویدادهای تکرارشونده، بهینه‌سازی <span class="ltr">WebP</span> و رفع تداخل آپلود با عملیات اتمیک <span class="ltr">MongoDB</span>.
+          </li>
+          <li>
+            <strong>پایلوت‌ترکس (<a class="mono-link" href="https://pilottrax.net">pilottrax.net</a>):</strong> توسعه پلتفرم دوزبانه آموزش و آزمون هوانوردی (<span class="ltr">Next.js, Prisma, PostgreSQL, S3</span>) شامل اسنپ‌شات تغییرناپذیر آزمون‌ها، موتور تحلیل نقاط ضعف، آکادمی ویدیویی و کتابخانه <span class="ltr">PDF</span>، پرداخت زیبال/زرین‌پال، ماشین‌حساب <span class="ltr">E6B</span>، دریافت زنده هواشناسی <span class="ltr">IRIMO/NOAA</span> و <span class="ltr">NOTAM</span> و تست‌های <span class="ltr">Playwright</span>.
+          </li>
+          <li>
+            <strong>آرمان CNC / Snaker و سرویس ویدیو:</strong> طراحی و پیاده‌سازی کامل پلتفرم خزش و اتوماسیون ماشین‌آلات (<span class="ltr">SvelteKit, Elysia, Bun, PostgreSQL/Drizzle</span>) با <span class="ltr">Playwright</span>، استخراج ساختاریافته <span class="ltr">OpenAI/Zod</span>، اتصال به <span class="ltr">WooCommerce</span>، نوشن، تلگرام و واتساپ و سرویس پردازش ویدیو (<span class="ltr">yt-dlp / FFmpeg</span>) روی <span class="ltr">Docker/Dokploy</span> و سرور <span class="ltr">Hetzner</span>.
+          </li>
+          <li>
+            <strong>گالری هوشمند Memory Gallery و سایر سیستم‌ها:</strong> پیاده‌سازی کامل آرشیو خصوصی رسانه (<span class="ltr">TanStack Start, Self-Hosted Convex, Python/FastAPI</span>) با آپلود پایدار، جستجوی معنایی <span class="ltr">Gemini</span>، تشخیص چهره محلی <span class="ltr">OpenCV (YuNet/SFace)</span> و آلبوم‌سازی هوشمند؛ توسعه افزونه کروم <span class="ltr">Curation Lab</span> و پنل‌های <span class="ltr">Dot Accounting</span> و <span class="ltr">Dot Media</span>.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">توسعه‌دهنده فول‌استک <span class="entry-org">/ پروشات فیلتر</span></div>
+          <div class="entry-meta">اصفهان · شهریور ۱۴۰۳ – شهریور ۱۴۰۴</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            <strong>داشبورد عملکرد و ERP سازمانی:</strong> طراحی و بازنویسی داشبورد عملکرد تیم با تجمیع داده‌های <span class="ltr">Jira</span> و <span class="ltr">GitHub</span> (<span class="ltr">tRPC, React, Bun, MongoDB</span>) با کاهش حدود ۹۰٪ گزارش‌گیری دستی؛ توسعه ماژول‌های <span class="ltr">ERP</span> واحدهای فروش، خرید و تولید (<span class="ltr">NestJS/React 18</span> و <span class="ltr">Hapi.js/React 17</span>).
+          </li>
+          <li>
+            <strong>مهندسی معکوس پروتکل سخت‌افزاری:</strong> تحلیل پروتکل اختصاصی <span class="ltr">TCP</span> دستگاه حضور و غیاب <span class="ltr">ZKTeco</span> با <span class="ltr">Wireshark</span>، <span class="ltr">C#</span> و پایتون و پیاده‌سازی سرویس پایدار <span class="ltr">Node.js</span> در محیط عملیاتی.
+          </li>
+          <li>
+            <strong>بهینه‌سازی سرعت و CI/CD:</strong> کاهش زمان پاسخ <span class="ltr">API</span>های <span class="ltr">MongoDB</span> (میانگین ۴۰٪ و تا ۹۰٪ در مسیرهای سنگین)، مهاجرت <span class="ltr">CRA</span> به <span class="ltr">Rsbuild/Rspack</span>، انتقال <span class="ltr">CI</span> به <span class="ltr">Blacksmith</span> (۳۵٪ استقرار سریع‌تر) و بازنویسی اعلان‌ها (۸۰٪ خطای کمتر).
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">توسعه‌دهنده فول‌استک (فریلنسری) <span class="entry-org">/ کشتیرانی رستاک</span></div>
+          <div class="entry-meta">دورکاری · بهار ۱۴۰۳</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            توسعه و استقرار کامل وب‌سایت چهارزبانه (فارسی، انگلیسی، عربی، روسی) و سیستم مدیریت محتوای <span class="ltr">MDX</span> با <span class="ltr">Next.js 14</span>، <span class="ltr">TypeScript</span>، پنل ادمین <span class="ltr">NextAuth</span>، آپلود <span class="ltr">S3</span> و میزبانی ابری لیارا.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>پروژه‌های منتخب</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">پلتفرم چندنفره Dota Hidden Tide <span class="entry-org">/ توسعه‌دهنده انحصاری</span></div>
+          <div class="entry-meta">شخصی (در حال توسعه) · تیر ۱۴۰۵ – اکنون</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            پیاده‌سازی موتور قطعی بازی چندنفره بلادرنگ (<span class="ltr">React 19, TanStack Start, Convex, Cloudflare Durable Objects/PartyServer, Better Auth</span>) با تعریف نسخه‌بندی‌شده قوانین، مدیریت اتصال مجدد چندتب و محافظت سمت سرور از نقش‌های مخفی.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">وب‌سایت دوزبانه لیماک (LimakFix) <span class="entry-org">/ طراح و توسعه‌دهنده انحصاری</span></div>
+          <div class="entry-meta">پروژه مستقل · تیر – شهریور ۱۴۰۵</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            طراحی و پیاده‌سازی وب‌سایت دوزبانه (<a class="mono-link" href="https://limakfix.com">limakfix.com</a>) با <span class="ltr">Astro</span> و <span class="ltr">Tailwind v4</span> شامل مقایسه محصولات، محاسبه‌گر مصرف چسب کاشی، سئوی فنی (<span class="ltr">JSON-LD / hreflang</span>)، پیکربندی ۵ دامنه روی <span class="ltr">Cloudflare</span> و بهینه‌سازی <span class="ltr">Google Search Console</span>.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>مهارت‌های فنی</h2>
+      <div class="skills-grid">
+        <div class="skill-cat">فرانت‌اند و موبایل</div>
+        <div class="skill-val" dir="ltr">TypeScript, JavaScript, React, Next.js, TanStack Start/Router, Astro, SvelteKit, React Native (Expo), Tailwind CSS, shadcn/ui, RTL/i18n</div>
+
+        <div class="skill-cat">بک‌اند و دیتابیس</div>
+        <div class="skill-val" dir="ltr">Node.js, Bun, NestJS, Elysia, Express, Convex, PostgreSQL, MongoDB, Redis/BullMQ, Drizzle, Prisma, tRPC, REST, WebSockets</div>
+
+        <div class="skill-cat">هوش مصنوعی و زیرساخت</div>
+        <div class="skill-val" dir="ltr">OpenAI/LLM Pipelines, Gemini Embeddings, Python/FastAPI, OpenCV, Playwright, FFmpeg/yt-dlp, Docker, Dokploy/Deepfy, S3/MinIO, Cloudflare, GitHub Actions, Vitest</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>تحصیلات و زبان‌ها</h2>
+      <div class="edu-row">
+        <div><strong>کارشناسی مترجمی زبان انگلیسی</strong> — دانشگاه آزاد اسلامی واحد اصفهان (خوراسگان)</div>
+        <div class="entry-meta">۱۳۹۸ – ۱۴۰۳ · فارسی (بومی)، انگلیسی (پیشرفته C1)</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+	"name": "mahdi-elmi",
+	"private": true,
+	"workspaces": {
+		"packages": [
+			"apps/*",
+			"packages/*"
+		],
+		"catalog": {
+			"zod": "^4.6.7",
+			"typescript": "^6.0.3",
+			"varlock": "1.25.0"
+		}
+	},
+	"type": "module",
+	"scripts": {
+		"dev": "turbo run dev",
+		"build": "turbo run build",
+		"check-types": "turbo run check-types",
+		"dev:web": "turbo run dev -F web --",
+		"env:generate": "varlock codegen --path ./apps/web/",
+		"postinstall": "varlock codegen --path ./apps/web/",
+		"resumes:build": "node resumes/build-pdfs.mjs",
+		"deploy:cf": "bun run build && bun --env-file=.env.local x wrangler pages deploy apps/web/dist --project-name mahdi-elmi",
+		"check": "biome check --write ."
+	},
+	"dependencies": {
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.7",
+		"@mahdi-elmi/config": "workspace:*",
+		"@types/node": "^26.6.6",
+		"playwright-core": "^1.65.1",
+		"sharp": "^0.35.5",
+		"turbo": "^2.11.11",
+		"typescript": "catalog:",
+		"varlock": "catalog:",
+		"wrangler": "^4.168.0"
+	},
+	"packageManager": "bun@1.4.0"
+}

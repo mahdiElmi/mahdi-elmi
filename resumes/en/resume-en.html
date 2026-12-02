@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahdi Elmi - Software Engineer Resume</title>
+  <style>
+    /* FONT_FACES_INJECTED_BY_BUILD_SCRIPT */
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #526071;
+      --accent: #0f4c5c;
+      --rule: #d8e0e8;
+    }
+
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: "IBM Plex Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 8.6pt;
+      line-height: 1.38;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 11mm 13.5mm 10.5mm 13.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    header {
+      border-bottom: 1.5pt solid var(--ink);
+      padding-bottom: 6pt;
+      margin-bottom: 7pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12pt;
+    }
+
+    .name-block h1 {
+      font-size: 19pt;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .name-block .role {
+      font-size: 9.6pt;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 2pt;
+      letter-spacing: -0.01em;
+    }
+
+    .contact {
+      text-align: right;
+      font-size: 8pt;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+
+    .contact a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .contact .sep {
+      color: #94a3b8;
+      margin: 0 3.5pt;
+    }
+
+    section {
+      margin-bottom: 7pt;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      border-bottom: 0.75pt solid var(--rule);
+      padding-bottom: 2pt;
+      margin-bottom: 4.5pt;
+    }
+
+    .summary {
+      font-size: 8.55pt;
+      color: var(--ink-secondary);
+      line-height: 1.42;
+    }
+
+    .entry {
+      margin-bottom: 6pt;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      margin-bottom: 2pt;
+    }
+
+    .entry-title {
+      font-size: 9.15pt;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .entry-org {
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .entry-meta {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 7.4pt;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    ul.bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul.bullets li {
+      position: relative;
+      padding-left: 9pt;
+      margin-bottom: 2.2pt;
+      color: var(--ink-secondary);
+      font-size: 8.35pt;
+      line-height: 1.37;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    ul.bullets li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .inline-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 7.6pt;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 96pt 1fr;
+      row-gap: 2.5pt;
+      column-gap: 8pt;
+      font-size: 8.3pt;
+      line-height: 1.38;
+    }
+
+    .skill-cat {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .skill-val {
+      color: var(--ink-secondary);
+    }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 8.4pt;
+      color: var(--ink-secondary);
+    }
+
+    .edu-row strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="name-block">
+        <h1>Mahdi Elmi</h1>
+        <div class="role">Full-Stack &amp; Mobile Software Engineer</div>
+      </div>
+      <div class="contact">
+        <div>
+          <a href="mailto:mahdi.azim.elmi@gmail.com">mahdi.azim.elmi@gmail.com</a>
+          <span class="sep">|</span>
+          <span>Isfahan, Iran (Remote)</span>
+        </div>
+        <div>
+          <a href="https://mahdi-elmi.pages.dev">mahdi-elmi.pages.dev</a>
+          <span class="sep">|</span>
+          <a href="https://github.com/mahdiElmi">github.com/mahdiElmi</a>
+          <span class="sep">|</span>
+          <a href="https://www.linkedin.com/in/mahdi-elmi">linkedin.com/in/mahdi-elmi</a>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p class="summary">
+        Full-stack and mobile software engineer delivering production web apps, native iOS/Android applications, AI automation pipelines, and self-hosted cloud infrastructure end-to-end. Experienced owning architecture, implementation, automated testing, and deployment across contract and enterprise teams, working effectively with modern AI-assisted engineering workflows.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Contract Full-Stack &amp; Mobile Engineer <span class="entry-org">/ Dibino</span></div>
+          <div class="entry-meta">Remote · Sep 2025 – Present</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            <strong>Brand Center (Mobile App, Admin &amp; Storefront — Production):</strong> Solely built the native iOS/Android Expo/React Native app (multi-currency wallets, ticket purchase/refunds, artist follows, reminders, Apple/Google auth). Modernized the React/NestJS/MongoDB admin UI to shadcn/Tailwind v4, added recurring schedules &amp; Sharp WebP pipelines, and resolved upload race conditions via atomic MongoDB updates.
+          </li>
+          <li>
+            <strong>Pilot Trax (<a class="inline-link" href="https://pilottrax.net">pilottrax.net</a>):</strong> Expanded an aviation quiz prototype into a bilingual platform (Next.js, Prisma, PostgreSQL, S3) rolling out to real users, adding immutable attempt snapshots, adaptive mastery/weakness replay, paid video Academy &amp; PDF Library, Zibal/Zarinpal subscriptions, E6B calculator, live IRIMO/NOAA weather &amp; Iran AIS NOTAM feeds, and Playwright/unit tests.
+          </li>
+          <li>
+            <strong>Arman CNC / Snaker + Video Service:</strong> Solely architected a machinery ingestion platform (SvelteKit, Elysia, Bun, PostgreSQL/Drizzle) with scheduled Playwright crawlers, OpenAI/Zod extraction, auction lifecycle logic, WooCommerce/Notion/Telegram/WhatsApp sync, and an async yt-dlp/FFmpeg media pipeline on Docker/Dokploy (Hetzner VPS, MinIO → S3).
+          </li>
+          <li>
+            <strong>Memory Gallery &amp; Client Systems:</strong> Sole implementation engineer for a private AI photo/video library (TanStack Start, self-hosted Convex, Python/FastAPI) featuring resumable uploads, multimodal Gemini search, local OpenCV (YuNet/SFace) face recognition, and offline eval suites. Also shipped a Chrome MV3 reader extension (Curation Lab) and Elysia/Drizzle business workspaces (Dot Accounting, Dot Media).
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Full-Stack Developer <span class="entry-org">/ Poroshat Filter</span></div>
+          <div class="entry-meta">Isfahan, Iran · Sep 2024 – Sep 2025</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            <strong>KPI Dashboard &amp; Enterprise ERP:</strong> Architected an internal Jira/GitHub performance dashboard (tRPC, React, Bun, MongoDB), cutting manual reporting by ~90%; built features across ERP modules used by Sales, Purchasing, and Production (NestJS/React 18 and Hapi.js/React 17).
+          </li>
+          <li>
+            <strong>Hardware Protocol Reverse-Engineering:</strong> Analyzed a ZKTeco biometric device's proprietary TCP protocol via Wireshark, C#, and Python to uncover its authentication flow, then delivered the production Node.js integration.
+          </li>
+          <li>
+            <strong>Performance, Build &amp; CI Optimization:</strong> Cut MongoDB API response times (~40% average, up to 90% worst-case), led CRA → Rsbuild/Rspack migration, moved GitHub Actions CI to Blacksmith (~35% faster deploys), and refactored legacy notifications (~80% fewer erroneous alerts).
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Freelance Full-Stack Developer <span class="entry-org">/ Rastak Shipping</span></div>
+          <div class="entry-meta">Remote · Spring 2024</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            Solely built and deployed a four-language (EN/FA/AR/RU) corporate website and custom MDX CMS (Next.js 14, TypeScript, NextAuth, S3 uploads, Nodemailer/React Email) with full RTL/LTR support and Liara hosting.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Dota Hidden Tide <span class="entry-org">/ Sole Developer</span></div>
+          <div class="entry-meta">Personal (In Dev) · Jul 2026 – Present</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            Translating provided game rules into a deterministic realtime multiplayer social-deduction platform (React 19, TanStack Start, Convex, Cloudflare Durable Objects/PartyServer, Better Auth) with versioned rule definitions, multi-tab reconnect control, and allowlisted hidden-information-safe server projections.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">LimakFix <span class="entry-org">/ Sole Designer &amp; Developer</span></div>
+          <div class="entry-meta">Independent · Jul – Sep 2026</div>
+        </div>
+        <ul class="bullets">
+          <li>
+            Designed and shipped a bilingual Persian/English construction-materials site (<a class="inline-link" href="https://limakfix.com">limakfix.com</a>) in Astro, TypeScript, Tailwind CSS v4, and Paraglide i18n with product comparison, adhesive estimator, structured JSON-LD SEO, 5-domain Cloudflare routing, and Google Search Console indexing fixes.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-cat">Frontend &amp; Mobile</div>
+        <div class="skill-val">TypeScript, JavaScript, React, Next.js, TanStack Start/Router, Astro, SvelteKit, React Native (Expo), Tailwind CSS, shadcn/ui, RTL/i18n</div>
+
+        <div class="skill-cat">Backend &amp; Data</div>
+        <div class="skill-val">Node.js, Bun, NestJS, Elysia, Express, Convex, PostgreSQL, MongoDB, Redis/BullMQ, Drizzle ORM, Prisma, tRPC, REST, WebSockets</div>
+
+        <div class="skill-cat">AI, Media &amp; Infra</div>
+        <div class="skill-val">OpenAI/LLM Extraction, Gemini Embeddings, Python/FastAPI, OpenCV, Playwright, FFmpeg/yt-dlp, Docker, Dokploy/Deepfy, S3/MinIO, Cloudflare, GitHub Actions, Vitest, AI-Assisted Engineering</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education &amp; Languages</h2>
+      <div class="edu-row">
+        <div><strong>B.A. English–Persian Translation</strong> — Islamic Azad Univ. of Isfahan</div>
+        <div class="entry-meta">2019 – 2024 · Persian (Native), English (C1)</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

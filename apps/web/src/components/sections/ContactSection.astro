@@ -1,0 +1,181 @@
+---
+import { Icon } from "astro-icon/components";
+import type { PortfolioContent } from "../../data/portfolio";
+import SectionHeader from "../SectionHeader.astro";
+
+interface Props {
+	content: PortfolioContent;
+	isRtl: boolean;
+}
+
+const { content, isRtl } = Astro.props;
+const extArrowIcon = isRtl ? "ph:arrow-up-left" : "ph:arrow-up-right";
+const metaLabelType = isRtl
+	? "text-xs font-medium"
+	: "font-mono text-xs font-medium uppercase tracking-[0.06em]";
+const metaLabelClass = `${metaLabelType} text-[var(--ink-3)]`;
+
+const resumeLinks = isRtl
+	? [
+			{
+				href: content.brand.resumeFaHref,
+				download: "Mahdi_Elmi_Resume_FA.pdf",
+				label: content.contactSection.resumeFaLabel,
+			},
+			{
+				href: content.brand.resumeEnHref,
+				download: "Mahdi_Elmi_Resume_EN.pdf",
+				label: content.contactSection.resumeEnLabel,
+			},
+		]
+	: [
+			{
+				href: content.brand.resumeEnHref,
+				download: "Mahdi_Elmi_Resume_EN.pdf",
+				label: content.contactSection.resumeEnLabel,
+			},
+			{
+				href: content.brand.resumeFaHref,
+				download: "Mahdi_Elmi_Resume_FA.pdf",
+				label: content.contactSection.resumeFaLabel,
+			},
+		];
+---
+
+<section id="contact" class="border-t border-[var(--hairline)] py-9 sm:py-16 lg:py-20">
+	<div class="safe-x mx-auto max-w-[1160px]">
+		<div class="reveal closing-plate rounded-[14px] p-5 sm:p-8 lg:p-10">
+			<div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+				<div class="lg:col-span-7">
+					<SectionHeader
+						marginalia={content.contactSection.marginalia}
+						title={content.contactSection.title}
+						subtitle={content.contactSection.body}
+						isRtl={isRtl}
+						compact
+					/>
+
+					<div class="mt-7 flex w-full flex-wrap items-center gap-3 sm:w-auto">
+						<a
+							href={`mailto:${content.brand.email}`}
+							class="btn-primary pressable inline-flex min-h-[44px] flex-[1.35] items-center justify-center gap-2 rounded-lg bg-[var(--cta-bg)] ps-4 pe-4.5 text-sm font-medium whitespace-nowrap text-[var(--cta-ink)] sm:flex-none"
+						>
+							<Icon name="ph:envelope-simple" class="h-4 w-4 shrink-0" aria-hidden="true" />
+							<span>{content.contactSection.emailAction}</span>
+						</a>
+
+						<button
+							type="button"
+							data-js-only="copy"
+							data-copy-email
+							data-copied="false"
+							data-email={content.brand.email}
+							data-label-copied={content.contactSection.copiedAction}
+							data-label-manual={content.contactSection.manualCopyFallback}
+							class="copy-btn surface-ring btn-secondary-elevated pressable inline-grid min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-lg bg-[var(--surface-elevated)] ps-3.5 pe-4 text-sm font-medium whitespace-nowrap text-[var(--ink-1)] sm:flex-none"
+						>
+							<span class="copy-state copy-state-default col-start-1 row-start-1">
+								<Icon name="ph:copy" class="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+								<span>{content.contactSection.copyAction}</span>
+							</span>
+							<span class="copy-state copy-state-done col-start-1 row-start-1" aria-hidden="true">
+								<Icon name="ph:check" class="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+								<span>{content.contactSection.copiedAction}</span>
+							</span>
+						</button>
+					</div>
+
+					<div class="mt-4 space-y-1 text-xs text-[var(--ink-3)]">
+						<p>
+							<bdi dir="ltr" class="font-mono text-[var(--ink-2)]" data-email-display>{content.brand.email}</bdi>
+						</p>
+						<p data-copy-fallback-hint hidden class="text-xs text-[var(--accent)]"></p>
+						{content.contactSection.logistics && (
+							<div class="meta-list-wrap">
+								<ul class:list={["meta-list", !isRtl && "font-mono text-xs"]}>
+									{content.contactSection.logistics.split(" · ").map((part) => (
+										<li>{part}</li>
+									))}
+								</ul>
+							</div>
+						)}
+					</div>
+					<span class="sr-only" aria-live="polite" data-copy-live></span>
+				</div>
+
+				{/* Right 5 cols: Locale-Ordered Resumes + Elsewhere */}
+				<div class="space-y-6 lg:col-span-5">
+					<div>
+						<p class:list={[metaLabelClass, "pb-2"]}>
+							{content.contactSection.resumeHeading}
+						</p>
+						<div
+							data-resume-list
+							class="divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]"
+						>
+							{
+								resumeLinks.map((resume) => (
+									<a
+										href={resume.href}
+										download={resume.download}
+										class="contact-row -mx-2 flex min-h-[44px] items-center justify-between gap-3 rounded-md px-2 text-sm text-[var(--ink-2)] transition-colors duration-150"
+									>
+										<span class="inline-flex items-center gap-2.5">
+											<Icon name="ph:file-text" class="h-4 w-4 shrink-0 text-[var(--ink-3)]" aria-hidden="true" />
+											<span>{resume.label}</span>
+										</span>
+										<Icon
+											name="ph:download-simple"
+											class="contact-row-icon h-4 w-4 shrink-0 text-[var(--ink-3)]"
+											aria-hidden="true"
+										/>
+									</a>
+								))
+							}
+						</div>
+					</div>
+
+					<div>
+						<p class:list={[metaLabelClass, "pb-2"]}>
+							{content.contactSection.socialHeading}
+						</p>
+						<div class="divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
+							<a
+								href={content.brand.githubUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="contact-row -mx-2 flex min-h-[44px] items-center justify-between gap-3 rounded-md px-2 text-sm text-[var(--ink-2)] transition-colors duration-150"
+							>
+								<span class="inline-flex items-center gap-2.5">
+									<Icon name="ph:github-logo" class="h-4 w-4 text-[var(--ink-3)]" aria-hidden="true" />
+									<span class="font-en" dir="ltr" lang="en">GitHub</span>
+								</span>
+								<Icon
+									name={extArrowIcon}
+									class="contact-row-icon h-3.5 w-3.5 shrink-0 text-[var(--ink-3)]"
+									aria-hidden="true"
+								/>
+							</a>
+							<a
+								href={content.brand.linkedinUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="contact-row -mx-2 flex min-h-[44px] items-center justify-between gap-3 rounded-md px-2 text-sm text-[var(--ink-2)] transition-colors duration-150"
+							>
+								<span class="inline-flex items-center gap-2.5">
+									<Icon name="ph:linkedin-logo" class="h-4 w-4 text-[var(--ink-3)]" aria-hidden="true" />
+									<span class="font-en" dir="ltr" lang="en">LinkedIn</span>
+								</span>
+								<Icon
+									name={extArrowIcon}
+									class="contact-row-icon h-3.5 w-3.5 shrink-0 text-[var(--ink-3)]"
+									aria-hidden="true"
+								/>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

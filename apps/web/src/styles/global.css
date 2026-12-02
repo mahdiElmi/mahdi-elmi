@@ -1,0 +1,1018 @@
+@import "tailwindcss";
+
+@theme {
+	--font-display: "Newsreader", Georgia, "Times New Roman", serif;
+	--font-display-fa:
+		"Estedad", "Vazirmatn Variable", "IBM Plex Sans Variable", Tahoma,
+		sans-serif;
+	--font-sans-en:
+		"IBM Plex Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI",
+		sans-serif;
+	--font-sans: var(--font-sans-en);
+	--font-mono:
+		"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--font-fa: "Estedad", "Vazirmatn Variable", Tahoma, sans-serif;
+}
+
+:root {
+	/* Nocturnal Basalt, Archival Limestone & Mineral Celadon (distinct tonal elevation steps) */
+	--bg: #0b0d0d;
+	--bg-subtle: #141919;
+	--surface: #1c2222;
+	--surface-elevated: #262e2e;
+	--surface-elevated-hover: #303a3a;
+	--plate-canvas: #080a0a;
+	--plate-inner: #0e1212;
+	--scrim: rgba(5, 7, 7, 0.84);
+	--lightbox-scrim: rgba(5, 7, 7, 0.88);
+
+	/* 4 WCAG-calibrated ink levels (ink-3 >= 7.1:1 on --surface, >= 8.6:1 on --bg) */
+	--ink-1: #eceee9;
+	--ink-2: #c2cac5;
+	--ink-3: #a6afa9;
+	--ink-4: #7d8782;
+
+	/* Quiet signature hue: mineral celadon (reserved for status, display emphasis, privacy boundary, active nav) */
+	--accent: #82afa5;
+	--accent-hover: #a0c9c0;
+	--accent-soft: oklch(0.71 0.042 175 / 0.1);
+	--accent-line: oklch(0.71 0.042 175 / 0.46);
+	--accent-wire: oklch(0.71 0.065 175 / 0.62);
+	--accent-boundary: oklch(0.71 0.065 175 / 0.68);
+	--accent-surface: oklch(0.71 0.06 175 / 0.14);
+	--plate-wire: oklch(1 0 0 / 0.24);
+
+	/* Primary tactile limestone CTA */
+	--cta-bg: #eceee9;
+	--cta-bg-hover: #f7f8f5;
+	--cta-ink: #0b0d0d;
+
+	/* Structural hairlines & better-ui dark elevation rings */
+	--hairline: oklch(1 0 0 / 0.115);
+	--hairline-strong: oklch(1 0 0 / 0.21);
+	--shadow-border: 0 0 0 1px oklch(1 0 0 / 0.115);
+	--shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.24);
+	/* WCAG 1.4.11 (>= 3.3:1 non-text boundary contrast on --bg & --surface) for interactive controls */
+	--control-border: 0 0 0 1px oklch(1 0 0 / 0.38);
+	--control-border-hover: 0 0 0 1px oklch(1 0 0 / 0.52);
+	--image-outline: oklch(1 0 0 / 0.12);
+
+	/* Emil Kowalski custom easing curves */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Tailwind v4 utility so responsive variants like sm:content-image compile cleanly */
+@utility content-image {
+	outline: 1px solid var(--image-outline);
+	outline-offset: -1px;
+}
+
+@layer base {
+	html {
+		background-color: var(--bg);
+		color: var(--ink-1);
+		scroll-behavior: smooth;
+		scroll-padding-top: calc(5.5rem + env(safe-area-inset-top));
+		color-scheme: dark;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+
+	body {
+		background-color: var(--bg);
+		color: var(--ink-1);
+		font-family: var(--font-sans);
+		overflow-x: clip;
+	}
+
+	html[dir="rtl"] {
+		--font-display: var(--font-display-fa);
+		--font-fa:
+			"Vazirmatn Variable", "IBM Plex Sans Variable", Tahoma, sans-serif;
+	}
+
+	html[dir="rtl"] body {
+		font-family: var(--font-fa);
+		font-weight: 375;
+	}
+
+	html[dir="rtl"] .text-xs {
+		font-weight: 400;
+	}
+
+	/* Preserve Persian/Arabic glyph ligatures: never tighten letter-spacing in RTL */
+	html[dir="rtl"] h1,
+	html[dir="rtl"] h2,
+	html[dir="rtl"] h3,
+	html[dir="rtl"] h4 {
+		letter-spacing: 0;
+	}
+
+	::selection {
+		background-color: oklch(0.71 0.042 175 / 0.28);
+		color: var(--ink-1);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+}
+
+@layer components {
+	.font-fa {
+		font-family: var(--font-fa);
+	}
+
+	.font-en {
+		font-family: var(--font-sans-en);
+	}
+
+	.font-display {
+		font-optical-sizing: auto;
+	}
+
+	.text-balance {
+		text-wrap: balance;
+	}
+
+	.text-pretty {
+		text-wrap: pretty;
+	}
+
+	.num-tabular {
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Notch & home-indicator safe-area padding for real mobile devices (resolves to 0px on flat viewports) */
+	.safe-top {
+		padding-top: env(safe-area-inset-top);
+	}
+
+	.safe-bottom-lg {
+		padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+	}
+
+	.safe-bottom-footer {
+		padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+	}
+
+	.safe-x {
+		padding-left: max(1.25rem, env(safe-area-inset-left));
+		padding-right: max(1.25rem, env(safe-area-inset-right));
+	}
+
+	@media (min-width: 640px) {
+		.safe-x {
+			padding-left: max(2rem, env(safe-area-inset-left));
+			padding-right: max(2rem, env(safe-area-inset-right));
+		}
+	}
+
+	/* Elevation ring surface (declared BEFORE .pressable and includes transform so press feedback never snaps) */
+	.surface-ring {
+		border: 1px solid transparent;
+		box-shadow: var(--shadow-border);
+		background-color: var(--surface);
+		transition:
+			transform 140ms var(--ease-out),
+			box-shadow 180ms var(--ease-out),
+			background-color 180ms ease,
+			color 160ms ease;
+	}
+
+	.btn-secondary,
+	.btn-secondary-elevated,
+	.sys-toggle-box {
+		box-shadow: var(--control-border);
+	}
+
+	/* Archival closing plate: subtle top inner light catch keeps Contact at the apex of page elevation */
+	.closing-plate {
+		border: 1px solid transparent;
+		background-color: var(--surface);
+		box-shadow:
+			0 0 0 1px oklch(1 0 0 / 0.13),
+			inset 0 1px 0 oklch(1 0 0 / 0.08);
+	}
+
+	/* WCAG 2.4.1 skip-to-content link: hidden until keyboard focus */
+	.skip-link {
+		position: fixed;
+		inset-inline-start: 1rem;
+		top: 0.75rem;
+		z-index: 60;
+		transform: translateY(-160%);
+		border-radius: 0.5rem;
+		background-color: var(--cta-bg);
+		color: var(--cta-ink);
+		padding: 0.625rem 1rem;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+		transition: transform 160ms var(--ease-out);
+	}
+
+	.skip-link:focus-visible {
+		transform: translateY(0);
+	}
+
+	/* Recessed segmented control track (concentric 8px radius inside 14px card, >=3.5:1 WCAG 1.4.11 border) */
+	.segmented-track {
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+		border-radius: 8px;
+		border: 1px solid oklch(1 0 0 / 0.38);
+		background-color: var(--plate-canvas);
+		padding: 1px;
+	}
+
+	@media (min-width: 640px) {
+		.segmented-track {
+			padding: 2px;
+		}
+	}
+
+	/* Quiet borderless utility control (language switcher) */
+	.nav-utility {
+		color: var(--ink-3);
+		transition:
+			transform 140ms var(--ease-out),
+			color 150ms ease,
+			background-color 150ms ease;
+	}
+
+	/* Frame switcher pill inside project gallery plates */
+	.frame-tab {
+		color: var(--ink-3);
+		border: 1px solid transparent;
+		transition:
+			transform 140ms var(--ease-out),
+			color 150ms ease,
+			background-color 150ms ease,
+			box-shadow 150ms ease;
+	}
+
+	.frame-tab[aria-pressed="true"] {
+		color: var(--ink-1);
+		background-color: var(--surface-elevated);
+		box-shadow: var(--control-border);
+	}
+
+	/* Tactile press feedback (declared AFTER surface/tab/utility classes so it can never be clobbered) */
+	.pressable {
+		-webkit-tap-highlight-color: transparent;
+		transition:
+			transform 140ms var(--ease-out),
+			background-color 160ms ease,
+			color 160ms ease,
+			box-shadow 160ms var(--ease-out),
+			border-color 160ms ease;
+	}
+
+	.pressable:active {
+		transform: scale(0.98);
+	}
+
+	/* Non-scaling 1px inset image ring overlay (never clipped during hover scale zoom) */
+	.image-frame {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.image-frame::after {
+		content: "";
+		pointer-events: none;
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		box-shadow: inset 0 0 0 1px var(--image-outline);
+	}
+
+	/* Gallery media image crossfade & linked hover zoom */
+	.project-img {
+		transition:
+			transform 360ms var(--ease-out),
+			opacity 180ms var(--ease-out);
+	}
+
+	.project-img[data-fading="true"] {
+		opacity: 0.45;
+	}
+
+	.lb-img-zoomed {
+		max-height: none;
+		max-width: none;
+		width: auto;
+		height: auto;
+		cursor: grab;
+		user-select: none;
+	}
+
+	.lb-img-zoomed[data-dragging="true"] {
+		cursor: grabbing;
+	}
+
+	/* Zero-dangle wrapped metadata list: negative inline-start margin + overflow clip hides leading/line-start dots in both LTR and RTL */
+	.meta-list-wrap {
+		overflow: hidden;
+	}
+
+	.meta-list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		margin-inline-start: -0.875rem;
+		row-gap: 0.25rem;
+	}
+
+	.meta-list > li {
+		position: relative;
+		padding-inline-start: 0.875rem;
+	}
+
+	.meta-list > li::before {
+		content: "·";
+		position: absolute;
+		inset-inline-start: 0;
+		width: 0.875rem;
+		text-align: center;
+		font-family: var(--font-sans);
+		color: var(--ink-4);
+		pointer-events: none;
+	}
+
+	@supports (content: "·" / "") {
+		.meta-list > li::before {
+			content: "·" / "";
+		}
+	}
+
+	html[dir="rtl"] .meta-list > li::before {
+		font-family: var(--font-fa);
+	}
+
+	/* Below-the-fold one-shot scroll reveal (never applied to above-the-fold LCP) */
+	html.has-reveal .reveal {
+		opacity: 0;
+		transform: translateY(10px);
+		transition:
+			opacity 300ms var(--ease-out),
+			transform 300ms var(--ease-out);
+	}
+
+	html.has-reveal .reveal[data-visible="true"] {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	/* Ensure keyboard focus never lands inside an invisible unrevealed section */
+	html.has-reveal .reveal:focus-within {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	/* Active navigation link indicator */
+	.nav-link {
+		position: relative;
+		color: var(--ink-2);
+		transition: color 160ms ease;
+	}
+
+	.nav-link::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		bottom: -0.35rem;
+		height: 1px;
+		background-color: var(--accent);
+		opacity: 0;
+		transform: scaleX(0.4);
+		transition:
+			opacity 180ms var(--ease-out),
+			transform 180ms var(--ease-out);
+	}
+
+	.nav-link[aria-current="location"] {
+		color: var(--ink-1);
+	}
+
+	.nav-link[aria-current="location"]::after {
+		opacity: 1;
+		transform: scaleX(1);
+	}
+
+	.nav-cta {
+		color: var(--ink-1);
+	}
+
+	.nav-cta[aria-current="location"] {
+		box-shadow:
+			0 0 0 1px var(--accent-hover),
+			inset 0 1px 0 oklch(0.82 0.045 175 / 0.16);
+		color: var(--accent-hover);
+		background-color: var(--accent-surface);
+	}
+
+	/* Mobile drawer active link indicator */
+	.drawer-link {
+		position: relative;
+		color: var(--ink-2);
+	}
+
+	.drawer-link[aria-current="location"] {
+		color: var(--ink-1);
+		background-color: oklch(1 0 0 / 0.05);
+	}
+
+	.drawer-link[aria-current="location"]::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: 0;
+		top: 0.65rem;
+		bottom: 0.65rem;
+		width: 2px;
+		border-radius: 1px;
+		background-color: var(--accent);
+	}
+
+	/* Archival full-resolution screenshot inspection dialog */
+	.media-lightbox {
+		max-width: min(
+			1160px,
+			calc(
+				100vw -
+				1.5rem -
+				env(safe-area-inset-left) -
+				env(safe-area-inset-right)
+			)
+		);
+		max-height: calc(
+			100dvh -
+			1.5rem -
+			env(safe-area-inset-top) -
+			env(safe-area-inset-bottom)
+		);
+		width: 100%;
+		margin: auto;
+		padding: 0;
+		border: 0;
+		border-radius: 14px;
+		background-color: var(--surface);
+		color: var(--ink-1);
+		box-shadow:
+			0 0 0 1px oklch(1 0 0 / 0.14),
+			0 28px 80px rgba(0, 0, 0, 0.72);
+		overflow: hidden;
+		overscroll-behavior: contain;
+	}
+
+	.media-lightbox::backdrop {
+		background-color: var(--lightbox-scrim);
+		backdrop-filter: blur(6px);
+	}
+
+	.media-lightbox[open] {
+		animation: lightbox-in 190ms var(--ease-out);
+	}
+
+	@keyframes lightbox-in {
+		from {
+			opacity: 0;
+			transform: scale(0.985);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	/* Progressive-enhancement Systems dossier accordion (hydrates Details/Hide pill button; readable by default without JS) */
+	.sys-card {
+		border: 1px solid var(--hairline);
+		background-color: var(--surface);
+		transition:
+			border-color 180ms var(--ease-out),
+			background-color 180ms ease;
+	}
+
+	.sys-card[data-open="true"] {
+		border-color: var(--hairline-strong);
+	}
+
+	html.sys-ready [data-sys-header] {
+		cursor: pointer;
+	}
+
+	.sys-toggle-box {
+		-webkit-tap-highlight-color: transparent;
+		transition:
+			transform 140ms var(--ease-out),
+			box-shadow 180ms var(--ease-out),
+			background-color 180ms ease,
+			color 160ms ease;
+	}
+
+	.sys-toggle-box:active {
+		transform: scale(0.95);
+	}
+
+	html.sys-ready .sys-panel {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			grid-template-rows 220ms var(--ease-out),
+			opacity 190ms var(--ease-out),
+			visibility 0ms linear 220ms;
+	}
+
+	html.sys-ready .sys-panel[hidden="until-found"] {
+		content-visibility: hidden;
+		grid-template-rows: 0fr;
+		opacity: 0;
+	}
+
+	/* Keep visibility: visible when content-visibility: hidden is supported so Chromium Find-in-Page matches & fires beforematch */
+	@supports (content-visibility: hidden) {
+		html.sys-ready .sys-panel[hidden="until-found"] {
+			visibility: visible;
+		}
+	}
+
+	html.sys-ready .sys-item[data-open="true"] .sys-panel {
+		grid-template-rows: 1fr;
+		opacity: 1;
+		visibility: visible;
+		transition:
+			grid-template-rows 220ms var(--ease-out),
+			opacity 190ms var(--ease-out),
+			visibility 0ms linear 0ms;
+	}
+
+	html.sys-ready .sys-panel > div {
+		overflow: hidden;
+	}
+
+	/* Hide "+N" stack badge whenever the expanded panel already shows "Also used" (including no-JS & pre-hydration) */
+	.sys-item[data-open="true"] [data-sys-stack-more] {
+		display: none;
+	}
+
+	html.sys-ready .sys-item[data-open="false"] [data-sys-stack-more],
+	html.js-collapse-init:not(.sys-ready)
+		.sys-item[data-default-open="false"]
+		[data-sys-stack-more] {
+		display: list-item;
+	}
+
+	.sys-chevron {
+		transition:
+			transform 200ms var(--ease-out),
+			color 160ms ease;
+	}
+
+	.sys-item[data-open="true"] .sys-chevron {
+		transform: rotate(180deg);
+		color: var(--accent);
+	}
+
+	/* Zero-shift overlapping toggle labels keep every Systems card pill identical in width */
+	.sys-item[data-open="true"] .sys-cue-open,
+	.sys-item[data-open="false"] .sys-cue-close {
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	.sys-item[data-open="true"] .sys-cue-close,
+	.sys-item[data-open="false"] .sys-cue-open {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	/* Copy state overlapping grid crossfade (natural label width, 0px layout shift) */
+	.copy-state {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.45rem;
+		transition:
+			filter 160ms ease,
+			opacity 160ms ease;
+	}
+
+	.copy-btn[data-copied="false"] .copy-state-done,
+	.copy-btn[data-copied="true"] .copy-state-default {
+		opacity: 0;
+		filter: blur(2px);
+		pointer-events: none;
+	}
+
+	.copy-btn[data-copied="false"] .copy-state-default,
+	.copy-btn[data-copied="true"] .copy-state-done {
+		opacity: 1;
+		filter: blur(0);
+	}
+
+	/* Mobile drawer & dark architectural scrim (aligned 200ms close visibility timing) */
+	.mobile-backdrop {
+		background-color: var(--scrim);
+		touch-action: none;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition:
+			opacity 180ms var(--ease-out),
+			visibility 0ms linear 180ms;
+	}
+
+	.mobile-backdrop[data-open="true"] {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transition:
+			opacity 180ms var(--ease-out),
+			visibility 0ms linear 0ms;
+	}
+
+	.mobile-drawer {
+		transform: translateY(-6px) scale(0.985);
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform-origin: top center;
+		overscroll-behavior: contain;
+		transition:
+			transform 200ms var(--ease-drawer),
+			opacity 160ms var(--ease-out),
+			visibility 0ms linear 200ms;
+	}
+
+	.mobile-drawer[data-open="true"] {
+		transform: translateY(0) scale(1);
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transition:
+			transform 200ms var(--ease-drawer),
+			opacity 160ms var(--ease-out),
+			visibility 0ms linear 0ms;
+	}
+
+	/* Bespoke touch tap feedback for list/ledger rows (never relies on hover) */
+	.proof-row,
+	.contact-row,
+	.drawer-link {
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.btn-arrow,
+	.inline-link-arrow,
+	.inline-link-arrow-x,
+	.index-row-arrow,
+	.contact-row-icon {
+		transition:
+			transform 160ms var(--ease-out),
+			color 160ms ease;
+	}
+}
+
+/* Unlayered touch press states beat Tailwind @layer utilities (e.g. bg-[var(--bg)] / sm:bg-transparent) */
+.proof-row:active,
+.contact-row:active,
+.drawer-link:active {
+	background-color: oklch(1 0 0 / 0.065);
+}
+
+/* All hover treatments strictly gated for hover-capable fine pointers */
+@media (hover: hover) and (pointer: fine) {
+	.project-frame-link:hover .project-img {
+		transform: scale(1.018);
+	}
+
+	.nav-link:hover {
+		color: var(--ink-1);
+	}
+
+	.nav-utility:hover {
+		color: var(--ink-1);
+		background-color: oklch(1 0 0 / 0.05);
+	}
+
+	.btn-primary:hover {
+		background-color: var(--cta-bg-hover);
+	}
+
+	.btn-primary:hover .btn-arrow {
+		transform: translateX(2px);
+	}
+
+	html[dir="rtl"] .btn-primary:hover .btn-arrow {
+		transform: translateX(-2px);
+	}
+
+	.btn-secondary:not([aria-current="location"]):hover {
+		box-shadow: var(--control-border-hover);
+		background-color: var(--surface-elevated);
+		color: var(--ink-1);
+	}
+
+	.btn-secondary-elevated:hover {
+		box-shadow: var(--control-border-hover);
+		background-color: var(--surface-elevated-hover);
+		color: var(--ink-1);
+	}
+
+	.inline-link:hover {
+		color: var(--accent-hover);
+	}
+
+	.inline-link:hover .inline-link-arrow {
+		transform: translate(1.5px, -1.5px);
+	}
+
+	html[dir="rtl"] .inline-link:hover .inline-link-arrow {
+		transform: translate(-1.5px, -1.5px);
+	}
+
+	.inline-link:hover .inline-link-arrow-x {
+		transform: translateX(2px);
+	}
+
+	html[dir="rtl"] .inline-link:hover .inline-link-arrow-x {
+		transform: translateX(-2px);
+	}
+
+	.proof-row:hover {
+		background-color: oklch(1 0 0 / 0.048);
+	}
+
+	.proof-row:hover .index-row-arrow {
+		color: var(--accent);
+		transform: translateX(2px);
+	}
+
+	html[dir="rtl"] .proof-row:hover .index-row-arrow {
+		transform: translateX(-2px);
+	}
+
+	.sys-toggle-box:hover,
+	.sys-card:has([data-sys-header]:hover) .sys-toggle-box {
+		box-shadow: var(--control-border-hover);
+		background-color: var(--surface-elevated-hover);
+		color: var(--ink-1);
+	}
+
+	.sys-card:has([data-sys-header]:hover) {
+		border-color: var(--hairline-strong);
+	}
+
+	.frame-tab:hover:not([aria-pressed="true"]) {
+		color: var(--ink-2);
+	}
+
+	.contact-row:hover {
+		background-color: oklch(1 0 0 / 0.036);
+		color: var(--ink-1);
+	}
+
+	.contact-row:hover .contact-row-icon {
+		color: var(--accent);
+	}
+
+	.drawer-link:hover {
+		background-color: oklch(1 0 0 / 0.05);
+		color: var(--ink-1);
+	}
+}
+
+/* Reduced motion: zero spatial movement while preserving clean opacity fades & delayed visibility on close */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	html.has-reveal .reveal,
+	html.has-reveal .reveal[data-visible="true"] {
+		opacity: 1;
+		transform: none;
+		transition: opacity 140ms ease;
+	}
+
+	.project-img {
+		transition: opacity 140ms ease;
+	}
+
+	.pressable:active,
+	.sys-toggle-box:active,
+	.project-frame-link:hover .project-img,
+	.btn-primary:hover .btn-arrow,
+	html[dir="rtl"] .btn-primary:hover .btn-arrow,
+	.inline-link:hover .inline-link-arrow,
+	html[dir="rtl"] .inline-link:hover .inline-link-arrow,
+	.inline-link:hover .inline-link-arrow-x,
+	html[dir="rtl"] .inline-link:hover .inline-link-arrow-x,
+	.proof-row:hover .index-row-arrow,
+	html[dir="rtl"] .proof-row:hover .index-row-arrow {
+		transform: none;
+	}
+
+	.nav-link::after {
+		transform: scaleX(1);
+		transition: opacity 140ms ease;
+	}
+
+	.sys-chevron {
+		transition: none;
+	}
+
+	.copy-state {
+		transition: none;
+	}
+
+	.copy-btn[data-copied="false"] .copy-state-done,
+	.copy-btn[data-copied="true"] .copy-state-default {
+		filter: none;
+	}
+
+	.mobile-drawer {
+		transform: none;
+		transition:
+			opacity 140ms ease,
+			visibility 0ms linear 140ms;
+	}
+
+	.mobile-drawer[data-open="true"] {
+		transform: none;
+		transition:
+			opacity 140ms ease,
+			visibility 0ms linear 0ms;
+	}
+
+	html.sys-ready .sys-panel,
+	html.sys-ready .sys-item[data-open="true"] .sys-panel {
+		transition: opacity 140ms ease;
+	}
+
+	.mobile-backdrop {
+		transition:
+			opacity 140ms ease,
+			visibility 0ms linear 140ms;
+	}
+
+	.mobile-backdrop[data-open="true"] {
+		transition:
+			opacity 140ms ease,
+			visibility 0ms linear 0ms;
+	}
+
+	.media-lightbox[open] {
+		animation: none;
+	}
+}
+
+/* Unlayered boolean [hidden] always beats Tailwind @layer utilities (flex/inline-flex) while preserving hidden="until-found" for Cmd+F search */
+[hidden]:not([hidden="until-found"]) {
+	display: none;
+}
+
+/* Error captions must wrap cleanly instead of clipping behind truncate utilities */
+[data-frame-caption-wrap][data-error],
+[data-lb-caption-wrap][data-error],
+[data-lb-caption-mobile-wrap][data-error] {
+	overflow: visible;
+	text-overflow: clip;
+	white-space: normal;
+	color: var(--accent-hover);
+}
+
+/* Fail-safe per-feature zero-CLS progressive-enhancement gates:
+   - Each module commits its own readiness class (gallery-ready, sys-ready, copy-ready, nav-ready)
+   - If any single initializer fails or JS is blocked, only that feature degrades to its native HTML fallback */
+html:not(.js-boot):not(.gallery-ready) [data-js-only="gallery"],
+html:not(.js-boot):not(.copy-ready) [data-js-only="copy"],
+html:not(.js-boot):not(.sys-ready) .sys-toggle-box {
+	display: none;
+}
+
+html.js-boot:not(.gallery-ready) [data-js-only="gallery"],
+html.js-boot:not(.copy-ready) [data-js-only="copy"],
+html.js-boot:not(.sys-ready) .sys-toggle-box {
+	visibility: hidden;
+	pointer-events: none;
+}
+
+html:not(.nav-ready) [data-menu-toggle] {
+	display: none;
+}
+
+html.nav-ready .no-js-nav-only {
+	display: none;
+}
+
+html.js-boot .no-js-gallery-only,
+html.gallery-ready .no-js-gallery-only {
+	display: none;
+}
+
+html.js-collapse-init:not(.sys-ready)
+	.sys-item[data-default-open="false"]
+	.sys-panel {
+	display: none;
+}
+
+/* Clean monochrome print monograph layout: unlayered overrides redefine surface/ink tokens for crisp dark ink on white */
+@media print {
+	:root {
+		--bg: #ffffff;
+		--bg-subtle: #ffffff;
+		--surface: #ffffff;
+		--surface-elevated: #f4f5f4;
+		--surface-elevated-hover: #eaeceb;
+		--plate-canvas: #f4f5f4;
+		--plate-inner: #f8f9f8;
+		--plate-wire: #b8bfbc;
+		--ink-1: #111313;
+		--ink-2: #323736;
+		--ink-3: #525957;
+		--ink-4: #767f7c;
+		--accent: #1f5c52;
+		--accent-hover: #17463e;
+		--accent-soft: #eef5f3;
+		--accent-surface: #eef5f3;
+		--accent-line: #b4cfc9;
+		--accent-wire: #6b9a91;
+		--accent-boundary: #4c7c73;
+		--hairline: #d4d8d6;
+		--hairline-strong: #b8bfbc;
+		--cta-bg: #111313;
+		--cta-bg-hover: #111313;
+		--cta-ink: #ffffff;
+		--shadow-border: 0 0 0 1px #d4d8d6;
+		--shadow-border-hover: 0 0 0 1px #b8bfbc;
+		--control-border: 0 0 0 1px #9aa29f;
+		--control-border-hover: 0 0 0 1px #767f7c;
+	}
+
+	html,
+	body {
+		background: #ffffff;
+		color: #111313;
+		color-scheme: light;
+	}
+
+	header,
+	footer,
+	.skip-link,
+	.mobile-backdrop,
+	.mobile-drawer,
+	.media-lightbox,
+	.sys-toggle-box,
+	[data-sys-stack-more],
+	.no-js-nav-only,
+	.no-js-gallery-only,
+	[data-js-only] {
+		display: none;
+	}
+
+	.btn-primary {
+		background: transparent;
+		color: #111313;
+		border: 1px solid #111313;
+	}
+
+	section {
+		background: #ffffff;
+		border-color: #d4d8d6;
+	}
+
+	article,
+	.closing-plate,
+	.sys-card,
+	.surface-ring {
+		background: #ffffff;
+		box-shadow: none;
+		border-color: #d4d8d6;
+		break-inside: avoid;
+	}
+
+	.reveal {
+		opacity: 1;
+		transform: none;
+	}
+
+	.sys-panel,
+	.sys-panel[hidden="until-found"] {
+		display: block;
+		grid-template-rows: 1fr;
+		opacity: 1;
+		visibility: visible;
+		content-visibility: visible;
+		transition: none;
+	}
+}

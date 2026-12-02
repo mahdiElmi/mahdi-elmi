@@ -1,0 +1,90 @@
+---
+import { Icon } from "astro-icon/components";
+import type { PortfolioContent } from "../data/portfolio";
+
+interface Props {
+	content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+const isRtl = content.dir === "rtl";
+const homeHref = content.locale === "en" ? "/" : "/fa/";
+---
+
+<a href="#main-content" class="skip-link">
+	{content.nav.skipToContent}
+</a>
+
+<header class="safe-top sticky top-0 z-40 border-b border-[var(--hairline)] bg-[var(--bg)]/90 backdrop-blur-md">
+	<div class="safe-x mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4">
+		{/* Single-Language Typographic Wordmark */}
+		<a
+			href={homeHref}
+			class="pressable inline-flex min-h-[44px] shrink-0 items-center text-[15px] font-medium text-[var(--ink-1)]"
+		>
+			<span class:list={[!isRtl && "tracking-[-0.015em]"]}>{content.brand.name}</span>
+		</a>
+
+		{/* Primary Desktop & Tablet Section Navigation (4 concise links fit cleanly from 768px up) */}
+		<nav aria-label={content.nav.ariaLabel} class="hidden items-center gap-5 md:flex lg:gap-7">
+			<a href="#work" data-nav-link="work" class="nav-link py-1 text-sm">
+				{content.nav.work}
+			</a>
+			<a href="#systems" data-nav-link="systems" class="nav-link py-1 text-sm">
+				{content.nav.systems}
+			</a>
+			<a href="#services" data-nav-link="services" class="nav-link py-1 text-sm">
+				{content.nav.services}
+			</a>
+			<a href="#experience" data-nav-link="experience" class="nav-link py-1 text-sm">
+				{content.nav.experience}
+			</a>
+		</nav>
+
+		{/* Quiet Ghost Language Switcher + Persistent Contact Action + Mobile Menu Toggle */}
+		<div class="flex shrink-0 items-center gap-2">
+			<a
+				href={content.meta.switchHref}
+				hreflang={isRtl ? "en" : "fa"}
+				data-lang-switch
+				data-base-href={content.meta.switchHref}
+				title={content.meta.switchAriaLabel}
+				class="nav-utility pressable inline-flex h-11 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium whitespace-nowrap md:h-9"
+			>
+				<Icon name="ph:globe-simple" class="h-3.5 w-3.5 shrink-0 opacity-80" aria-hidden="true" />
+				<span lang={isRtl ? "en" : "fa"} class:list={[isRtl ? "font-en font-medium" : "font-fa -translate-y-[1px] leading-none font-normal"]}>
+					{content.meta.switchLabel}
+				</span>
+			</a>
+
+			<a
+				href="#contact"
+				data-nav-link="contact"
+				class="nav-cta surface-ring btn-secondary pressable hidden h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-medium whitespace-nowrap md:inline-flex"
+			>
+				<span>{content.nav.contactCta}</span>
+			</a>
+
+			{/* Always-available 44x44 anchor swaps 1:1 with the JS drawer toggle on nav-ready (0px CLS; inline icons avoid Safari hidden-symbol hazard) */}
+			<a
+				href="#mobile-fallback-nav"
+				data-no-js-nav-link
+				aria-label={content.nav.menuLabel}
+				class="no-js-nav-only surface-ring btn-secondary pressable inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--ink-2)] md:hidden"
+			>
+				<Icon name="ph:list" is:inline class="h-[18px] w-[18px]" aria-hidden="true" />
+			</a>
+
+			<button
+				type="button"
+				data-menu-toggle
+				aria-expanded="false"
+				aria-controls="mobile-nav-drawer"
+				aria-label={content.nav.menuLabel}
+				class="surface-ring btn-secondary pressable inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-2)] md:hidden"
+			>
+				<Icon name="ph:list" is:inline class="h-[18px] w-[18px]" aria-hidden="true" />
+			</button>
+		</div>
+	</div>
+</header>

@@ -1,0 +1,35 @@
+{
+	"name": "web",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"check-types": "astro check",
+		"preview": "astro preview",
+		"astro": "astro",
+		"env:generate": "varlock codegen"
+	},
+	"dependencies": {
+		"@astrojs/sitemap": "^3.7.6",
+		"@fontsource-variable/ibm-plex-sans": "^5.3.0",
+		"@fontsource-variable/vazirmatn": "^5.3.0",
+		"@fontsource/estedad": "^5.3.0",
+		"@fontsource/ibm-plex-mono": "^5.3.0",
+		"@fontsource/newsreader": "^5.3.0",
+		"@iconify-json/ph": "^1.2.2",
+		"@varlock/astro-integration": "1.4.6",
+		"astro": "^7.4.11",
+		"astro-icon": "^1.2.0",
+		"varlock": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"@mahdi-elmi/config": "workspace:*",
+		"@tailwindcss/vite": "^4.3.5",
+		"tailwindcss": "^4.3.5",
+		"typescript": "catalog:"
+	}
+}

@@ -1,0 +1,100 @@
+---
+import type { PortfolioContent } from "../../data/portfolio";
+import SectionHeader from "../SectionHeader.astro";
+
+interface Props {
+	content: PortfolioContent;
+	isRtl: boolean;
+}
+
+const { content, isRtl } = Astro.props;
+const metaLabelType = isRtl
+	? "text-xs font-medium"
+	: "font-mono text-xs font-medium uppercase tracking-[0.06em]";
+const metaLabelClass = `${metaLabelType} text-[var(--ink-3)]`;
+---
+
+<section id="experience" class="border-t border-[var(--hairline)] bg-[var(--bg-subtle)] py-9 sm:py-16 lg:py-20">
+	<div class="safe-x mx-auto max-w-[1160px]">
+		<SectionHeader
+			marginalia={content.experienceSection.marginalia}
+			title={content.experienceSection.title}
+			subtitle={content.experienceSection.subtitle}
+			isRtl={isRtl}
+		/>
+
+		<div class="mt-6 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)] sm:mt-10">
+			{
+				content.experienceSection.items.map((item) => (
+					<article class="reveal grid grid-cols-1 gap-2 py-4 sm:gap-2.5 sm:py-6 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+						<div class="flex flex-wrap items-baseline justify-between gap-2 lg:col-span-3 lg:block">
+							<p
+								class:list={[
+									"inline-flex items-center gap-2 text-xs text-[var(--ink-2)] num-tabular",
+									!isRtl && "font-mono",
+								]}
+							>
+								<span><bdi dir={content.dir}>{item.period}</bdi></span>
+								{item.current && (
+									<span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+								)}
+							</p>
+							<p class="text-xs text-[var(--ink-3)] lg:mt-1"><bdi dir={content.dir}>{item.location}</bdi></p>
+						</div>
+
+						<div class="lg:col-span-3">
+							<h3 class="text-base font-medium text-[var(--ink-1)]">
+								<bdi dir={content.dir}>{item.company}</bdi>
+							</h3>
+							<p class="mt-0.5 text-[13px] text-[var(--ink-3)]"><bdi dir={content.dir}>{item.role}</bdi></p>
+						</div>
+
+						<div class="lg:col-span-6">
+							<p
+								class:list={[
+									"text-pretty text-sm text-[var(--ink-2)]",
+									isRtl ? "leading-[1.85]" : "leading-[1.68]",
+								]}
+							>
+								{item.summary}
+							</p>
+						</div>
+					</article>
+				))
+			}
+		</div>
+
+		{/* Flush Rail-Locked Languages & Education Row (semantic definition list aligned with Timeline Col 1 & Col 2) */}
+		<dl
+			data-exp-background
+			class="reveal grid grid-cols-1 gap-3.5 border-b border-[var(--hairline)] py-4 sm:grid-cols-2 sm:gap-6 sm:py-6 lg:grid-cols-12 lg:items-baseline lg:gap-8"
+		>
+			<div class="lg:col-span-3">
+				<dt class={metaLabelClass}>
+					{content.experienceSection.languagesLabel}
+				</dt>
+				<dd
+					class:list={[
+						"mt-1 text-[13px] text-[var(--ink-1)] xl:text-sm",
+						isRtl ? "leading-[1.8]" : "leading-[1.58]",
+					]}
+				>
+					{content.experienceSection.languagesValue}
+				</dd>
+			</div>
+			<div class="lg:col-span-9">
+				<dt class={metaLabelClass}>
+					{content.experienceSection.educationLabel}
+				</dt>
+				<dd
+					class:list={[
+						"mt-1 text-[13px] text-[var(--ink-1)] xl:text-sm",
+						isRtl ? "leading-[1.8]" : "leading-[1.58]",
+					]}
+				>
+					{content.experienceSection.educationValue}
+				</dd>
+			</div>
+		</dl>
+	</div>
+</section>

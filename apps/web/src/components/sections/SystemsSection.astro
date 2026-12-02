@@ -1,0 +1,301 @@
+---
+import { Icon } from "astro-icon/components";
+import type { PortfolioContent } from "../../data/portfolio";
+import SectionHeader from "../SectionHeader.astro";
+
+interface Props {
+	content: PortfolioContent;
+	isRtl: boolean;
+}
+
+const { content, isRtl } = Astro.props;
+const extArrowIcon = isRtl ? "ph:arrow-up-left" : "ph:arrow-up-right";
+const dirArrowIcon = isRtl ? "ph:arrow-left" : "ph:arrow-right";
+const metaLabelType = isRtl
+	? "text-xs font-medium"
+	: "font-mono text-xs font-medium uppercase tracking-[0.06em]";
+const metaLabelClass = `${metaLabelType} text-[var(--ink-3)]`;
+
+const formatIndex = (idx: number) =>
+	isRtl
+		? String(idx + 1)
+				.padStart(2, "0")
+				.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)] ?? d)
+		: String(idx + 1).padStart(2, "0");
+const formatNum = (n: number) =>
+	isRtl
+		? String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)] ?? d)
+		: String(n);
+const splitRtlLatinPhrases = (text: string) =>
+	isRtl ? text.split(/([A-Za-z][A-Za-z0-9]*(?:\s+[A-Za-z0-9]+)+)/g) : [text];
+---
+
+<section id="systems" class="border-t border-[var(--hairline)] bg-[var(--bg-subtle)] py-9 sm:py-16 lg:py-20">
+	<div class="safe-x mx-auto max-w-[1160px]">
+		<SectionHeader
+			marginalia={content.systemsSection.marginalia}
+			title={content.systemsSection.title}
+			subtitle={content.systemsSection.subtitle}
+			isRtl={isRtl}
+		/>
+
+		<div class="mt-6 space-y-3 sm:mt-10 sm:space-y-3.5">
+			{
+				content.systemsSection.items.map((sys, idx) => (
+					<article
+						id={sys.id}
+						class="sys-item sys-card reveal rounded-[12px]"
+						data-open="true"
+						data-default-open={idx === 0 ? "true" : "false"}
+					>
+						<div data-sys-header class="grid grid-cols-1 p-4 sm:grid-cols-[1fr_auto] sm:gap-x-4 sm:p-5 lg:px-6 lg:py-5">
+							{/* Single-DOM responsive 4-item metadata header: 2 rows < md, 1 crisp baseline >= md */}
+							<div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs sm:col-span-2 sm:row-start-1 md:gap-x-2.5">
+								<span class="order-1 inline-flex items-baseline gap-2">
+									<span
+										class:list={[
+											"text-[var(--accent)] num-tabular",
+											isRtl ? "font-medium" : "font-mono text-xs",
+										]}
+									>
+										{formatIndex(idx)}
+									</span>
+									<span class="text-[var(--ink-4)]" aria-hidden="true">/</span>
+									<span class="font-medium text-[var(--ink-2)]">{sys.organization}</span>
+								</span>
+								<span
+									class:list={[
+										"order-2 ms-auto shrink-0 text-[var(--ink-3)] num-tabular md:order-4",
+										!isRtl && "font-mono text-xs",
+									]}
+								>
+									{sys.period}
+								</span>
+								<div data-sys-role-row class="order-3 flex w-full flex-wrap items-center gap-x-2 gap-y-1 md:contents">
+									<span class="inline-flex items-center rounded-md border border-[var(--hairline-strong)] bg-[var(--surface-elevated)] px-2 py-0.5 text-xs font-medium text-[var(--ink-2)] md:order-2">
+										{sys.scopeBadge}
+									</span>
+									<span class="text-[var(--ink-3)] md:order-3">{sys.ownership}</span>
+								</div>
+							</div>
+
+							{/* Heading stays clean semantic text; the visible Details/Hide pill hydrates into the single WCAG 2.5.3 button */}
+							<h3
+								id={`${sys.id}-heading`}
+								class="mt-2 text-[17px] font-medium text-[var(--ink-1)] sm:col-start-1 sm:row-start-2 sm:mt-2.5 sm:text-[1.18rem]"
+							>
+								{splitRtlLatinPhrases(sys.title).map((part, pIdx) =>
+									pIdx % 2 === 1 ? (
+										<bdi lang="en" dir="ltr" class="inline-block">
+											{part}
+										</bdi>
+									) : (
+										part
+									),
+								)}
+							</h3>
+
+							<p
+								class:list={[
+									"text-pretty mt-1.5 max-w-[78ch] text-sm text-[var(--ink-2)] sm:col-span-2 sm:row-start-3 sm:mt-2 sm:text-[14.5px]",
+									isRtl ? "leading-[1.82]" : "leading-[1.62]",
+								]}
+							>
+								{sys.headline}
+							</p>
+
+							{/* Full-width stack strip on all viewports; mobile gets a dedicated 44px full-width toggle bar while >= sm lifts it beside the heading */}
+							<div class="meta-list-wrap mt-2.5 sm:col-span-2 sm:row-start-4 sm:mt-3">
+								<ul class="meta-list font-mono text-xs leading-[1.6] text-[var(--ink-3)]">
+									{sys.stack.slice(0, 5).map((tech) => (
+										<li><bdi dir="ltr">{tech}</bdi></li>
+									))}
+									{sys.stack.length > 5 && (
+										<li data-sys-stack-more class:list={["font-medium text-[var(--ink-3)] num-tabular", isRtl && "font-fa"]}>
+											<bdi dir="ltr">+{formatNum(sys.stack.length - 5)}</bdi>
+										</li>
+									)}
+								</ul>
+							</div>
+
+							<span
+								data-sys-toggle-pill
+								data-panel-id={`${sys.id}-panel`}
+								class="sys-toggle-box surface-ring mt-3 flex min-h-[44px] w-full shrink-0 items-center justify-between gap-1.5 rounded-lg bg-[var(--surface-elevated)] px-3 text-[var(--ink-1)] sm:col-start-2 sm:row-start-2 sm:mt-2.5 sm:inline-flex sm:w-auto sm:justify-center sm:self-center sm:px-2.5 sm:pointer-fine:min-h-[32px]"
+							>
+								<span
+									class:list={[
+										"inline-grid items-center justify-items-start whitespace-nowrap text-[var(--ink-2)] sm:justify-items-center",
+										isRtl ? "text-xs" : "font-mono text-xs",
+									]}
+								>
+									<span data-sys-cue-open class="sys-cue-open col-start-1 row-start-1">
+										{content.systemsSection.expandLabel}
+									</span>
+									<span data-sys-cue-close aria-hidden="true" class="sys-cue-close col-start-1 row-start-1">
+										{content.systemsSection.collapseLabel}
+									</span>
+								</span>
+								<span class="sr-only"> — {sys.title}</span>
+								<Icon name="ph:caret-down" class="sys-chevron h-3.5 w-3.5" aria-hidden="true" />
+							</span>
+						</div>
+
+						{/* Progressive-enhancement ADR brief (readable without JS; Cmd+F searchable via hidden="until-found") */}
+						<div
+							id={`${sys.id}-panel`}
+							role="region"
+							aria-labelledby={`${sys.id}-heading`}
+							class="sys-panel"
+						>
+							<div>
+								<div class="space-y-3.5 border-t border-[var(--hairline)] px-4 pt-3.5 pb-4 sm:space-y-4 sm:px-5 sm:pt-4 sm:pb-5 lg:px-6">
+									<dl class="grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-8">
+										<div>
+											<dt class={metaLabelClass}>
+												{content.systemsSection.constraintLabel}
+											</dt>
+											<dd
+												class:list={[
+													"text-pretty mt-1 max-w-[58ch] text-sm text-[var(--ink-2)] sm:mt-1.5",
+													isRtl ? "leading-[1.84]" : "leading-[1.65]",
+												]}
+											>
+												{sys.caseNote.constraint}
+											</dd>
+										</div>
+										<div>
+											<dt class={metaLabelClass}>
+												{content.systemsSection.decisionLabel}
+											</dt>
+											<dd
+												class:list={[
+													"text-pretty mt-1 max-w-[58ch] text-sm text-[var(--ink-1)]/92 sm:mt-1.5",
+													isRtl ? "leading-[1.84]" : "leading-[1.65]",
+												]}
+											>
+												{sys.caseNote.decision}
+											</dd>
+										</div>
+									</dl>
+
+									<div class="rounded-e-[8px] border-s-2 border-[var(--accent)] bg-[var(--accent-soft)] px-3.5 py-2.5 sm:px-4 sm:py-3">
+										<div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+											<p class:list={[metaLabelType, "text-[var(--accent)]"]}>
+												{content.systemsSection.outcomeLabel}
+											</p>
+											{sys.caseNote.evidenceTag && (
+												<>
+													<span class="text-xs text-[var(--ink-4)]" aria-hidden="true">·</span>
+													<span class="text-xs text-[var(--ink-3)]">
+														{sys.caseNote.evidenceTag}
+													</span>
+												</>
+											)}
+										</div>
+										{sys.caseNote.metrics && sys.caseNote.metrics.length > 0 ? (
+											<dl class="mt-2.5 grid grid-cols-1 gap-3.5 border-t border-[var(--accent-line)]/50 pt-2.5 sm:grid-cols-[1.35fr_1fr_1fr] sm:gap-5">
+												{sys.caseNote.metrics.map((metric) => (
+													<div
+														class:list={[
+															metric.primary &&
+																"sm:border-e sm:border-[var(--accent-line)]/45 sm:pe-4",
+														]}
+													>
+														<dt class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+															<span
+																class:list={[
+																	"font-semibold num-tabular",
+																	!isRtl && "font-mono",
+																	metric.primary
+																		? "text-[18px] text-[var(--accent-hover)]"
+																		: "text-[14px] text-[var(--ink-1)]/90",
+																]}
+															>
+																{metric.value}
+															</span>
+															{metric.note && (
+																<span
+																	class:list={[
+																		"text-xs",
+																		metric.primary
+																			? "text-[var(--ink-2)]"
+																			: "text-[var(--ink-3)]",
+																	]}
+																>
+																	{metric.note}
+																</span>
+															)}
+														</dt>
+														<dd
+															class:list={[
+																"text-pretty mt-0.5 text-xs",
+																metric.primary
+																	? "text-[var(--ink-1)]/92"
+																	: "text-[var(--ink-2)]",
+																isRtl ? "leading-[1.74]" : "leading-[1.52]",
+															]}
+														>
+															{metric.label}
+														</dd>
+													</div>
+												))}
+											</dl>
+										) : (
+											<p
+												class:list={[
+													"text-pretty mt-1 max-w-[88ch] text-sm text-[var(--ink-1)]",
+													isRtl ? "leading-[1.84]" : "leading-[1.65]",
+												]}
+											>
+												{sys.caseNote.outcome}
+											</p>
+										)}
+									</div>
+
+									<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-0.5">
+										{sys.stack.length > 5 && (
+											<div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs">
+												<span class={metaLabelClass}>
+													{content.systemsSection.moreStackLabel}
+												</span>
+												<div class="meta-list-wrap">
+													<ul class="meta-list font-mono text-xs text-[var(--ink-3)]">
+														{sys.stack.slice(5).map((tech) => (
+															<li><bdi dir="ltr">{tech}</bdi></li>
+														))}
+													</ul>
+												</div>
+											</div>
+										)}
+
+										<a
+											href={`mailto:${content.brand.email}?subject=${encodeURIComponent(`${sys.title} — ${content.systemsSection.walkthroughSubjectSuffix}`)}`}
+											class="inline-link pressable -my-2 ms-auto inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-[var(--ink-2)] md:pointer-fine:my-0 md:pointer-fine:min-h-0"
+										>
+											<span>{content.systemsSection.walkthroughLabel}</span>
+											<Icon name={dirArrowIcon} class="inline-link-arrow-x h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+										</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</article>
+				))
+			}
+		</div>
+
+		<div class="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[var(--hairline)] pt-4 text-xs text-[var(--ink-3)]">
+			<span>{content.systemsSection.publicCodeNote}</span>
+			<a
+				href={content.brand.sourceUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-link pressable -my-2 inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs font-medium text-[var(--ink-1)] md:pointer-fine:my-0 md:pointer-fine:min-h-0"
+			>
+				<bdi dir="ltr">{content.systemsSection.publicCodeDomain}</bdi>
+				<Icon name={extArrowIcon} class="inline-link-arrow h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+			</a>
+		</div>
+	</div>
+</section>

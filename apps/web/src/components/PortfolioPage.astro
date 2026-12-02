@@ -1,0 +1,50 @@
+---
+import type { PortfolioContent } from "../data/portfolio";
+import LightboxDialog from "./LightboxDialog.astro";
+import MobileNavDrawer from "./MobileNavDrawer.astro";
+import Navbar from "./Navbar.astro";
+import ContactSection from "./sections/ContactSection.astro";
+import ExperienceSection from "./sections/ExperienceSection.astro";
+import HeroSection from "./sections/HeroSection.astro";
+import ServicesSection from "./sections/ServicesSection.astro";
+import SiteFooter from "./sections/SiteFooter.astro";
+import SystemsSection from "./sections/SystemsSection.astro";
+import WorkSection from "./sections/WorkSection.astro";
+
+interface Props {
+	content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+const isRtl = content.dir === "rtl";
+---
+
+<Navbar content={content} />
+
+<main id="main-content" tabindex="-1" class="outline-none">
+	{/* Print-only monograph masthead so @media print preserves author identity when sticky nav & footer hide */}
+	<div
+		data-print-masthead
+		class="mx-auto hidden max-w-[1160px] items-baseline justify-between gap-4 border-b border-[var(--hairline-strong)] px-5 pt-2 pb-3 print:flex sm:px-8"
+	>
+		<div class="text-base font-semibold text-[var(--ink-1)]">
+			<span>{content.brand.name}</span>
+		</div>
+		<div class="font-mono text-xs text-[var(--ink-2)]" dir="ltr">
+			{content.brand.email}
+		</div>
+	</div>
+
+	<HeroSection content={content} isRtl={isRtl} />
+	<WorkSection content={content} isRtl={isRtl} />
+	<SystemsSection content={content} isRtl={isRtl} />
+	<ServicesSection content={content} isRtl={isRtl} />
+	<ExperienceSection content={content} isRtl={isRtl} />
+	<ContactSection content={content} isRtl={isRtl} />
+</main>
+
+<SiteFooter content={content} />
+
+<MobileNavDrawer content={content} />
+
+<LightboxDialog content={content} isRtl={isRtl} />

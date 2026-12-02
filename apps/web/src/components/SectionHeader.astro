@@ -1,0 +1,71 @@
+---
+import type { SectionMarginalia } from "../data/portfolio";
+
+interface Props {
+	marginalia: SectionMarginalia;
+	title: string;
+	subtitle?: string;
+	isRtl: boolean;
+	compact?: boolean;
+}
+
+const { marginalia, title, subtitle, isRtl, compact = false } = Astro.props;
+const marginaliaNumClass = isRtl
+	? "text-[13px] font-medium text-[var(--accent)] num-tabular"
+	: "font-mono text-xs text-[var(--accent)] num-tabular";
+const headingClass = isRtl
+	? compact
+		? "text-[1.65rem] leading-[1.32] font-medium sm:text-[2.35rem]"
+		: "text-[1.55rem] leading-[1.32] font-medium sm:text-[2.25rem]"
+	: compact
+		? "text-[1.78rem] leading-[1.1] font-normal tracking-[-0.02em] sm:text-[2.6rem]"
+		: "text-[1.68rem] leading-[1.1] font-normal tracking-[-0.02em] sm:text-[2.45rem]";
+---
+
+<p aria-hidden="true" class="mb-2.5 flex items-baseline gap-2 leading-none text-[var(--ink-3)]">
+	<span class={marginaliaNumClass}>{marginalia.num}</span>
+	<span class="text-xs text-[var(--ink-4)]">/</span>
+	<span
+		class:list={[isRtl ? "text-xs font-medium" : "font-mono text-xs uppercase tracking-[0.08em]"]}
+	>
+		{marginalia.parallel}
+	</span>
+</p>
+
+{
+	subtitle && !compact ? (
+		<div class="grid grid-cols-1 gap-2.5 lg:grid-cols-12 lg:items-end lg:gap-10">
+			<div class="lg:col-span-6">
+				<h2 class:list={["font-display text-balance text-[var(--ink-1)]", headingClass]}>
+					{title}
+				</h2>
+			</div>
+			<div class="lg:col-span-6 lg:pb-0.5">
+				<p
+					class:list={[
+						"text-pretty max-w-[54ch] text-sm text-[var(--ink-2)] sm:text-[15px]",
+						isRtl ? "leading-[1.82]" : "leading-[1.64]",
+					]}
+				>
+					{subtitle}
+				</p>
+			</div>
+		</div>
+	) : (
+		<>
+			<h2 class:list={["font-display text-balance text-[var(--ink-1)]", headingClass]}>
+				{title}
+			</h2>
+			{subtitle && (
+				<p
+					class:list={[
+						"text-pretty mt-4 max-w-[50ch] text-sm text-[var(--ink-2)] sm:text-[15px]",
+						isRtl ? "leading-[1.85]" : "leading-[1.68]",
+					]}
+				>
+					{subtitle}
+				</p>
+			)}
+		</>
+	)
+}

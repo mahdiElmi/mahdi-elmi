@@ -1,0 +1,3 @@
+{
+	"extends": "@mahdi-elmi/config/tsconfig.base.json"
+}

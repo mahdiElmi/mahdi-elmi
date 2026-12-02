@@ -1,0 +1,174 @@
+---
+import { Icon } from "astro-icon/components";
+import type { VisualProject } from "../data/portfolio";
+
+interface Props {
+	project: VisualProject;
+	isRtl: boolean;
+	inspectLabel: string;
+	expandLabel: string;
+	visitLabel: string;
+	loadErrorLabel: string;
+	eager?: boolean;
+	isPaired?: boolean;
+}
+
+const {
+	project,
+	isRtl,
+	inspectLabel,
+	expandLabel,
+	visitLabel,
+	loadErrorLabel,
+	eager = false,
+	isPaired = false,
+} = Astro.props;
+const frames = project.frames ?? [];
+const initialFrame = frames[0];
+const imgWidth = project.imageWidth ?? initialFrame?.width ?? 1440;
+const imgHeight = project.imageHeight ?? initialFrame?.height ?? 900;
+const hasMobileVariant = frames.some((f) => Boolean(f.mobileSrc));
+const toolbarBreakClass = isPaired
+	? "mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1.5 xl:flex xl:items-center xl:gap-2.5"
+	: "mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1.5 lg:flex lg:items-center lg:gap-3";
+const expandOrderClass = isPaired
+	? "xl:order-3 xl:ms-auto"
+	: "lg:order-3 lg:ms-auto";
+const captionOrderClass = isPaired
+	? "xl:order-2 xl:ms-1 xl:col-span-1 xl:min-w-0 xl:truncate xl:px-0 xl:pb-0"
+	: "lg:order-2 lg:ms-1 lg:col-span-1 lg:min-w-0 lg:truncate lg:px-0 lg:pb-0";
+---
+
+<div
+	class="surface-ring rounded-[14px] p-1.5"
+	data-frame-switcher
+	data-load-error={loadErrorLabel}
+	data-project-title={project.title}
+	data-project-live-url={project.liveUrl ?? ""}
+	data-project-live-label={project.liveLabel ?? visitLabel}
+	data-project-live-prefix={project.livePrefix ?? ""}
+	data-project-live-domain={project.liveDomain ?? ""}
+>
+	<a
+		href={initialFrame?.fullSrc ?? project.image}
+		target="_blank"
+		rel="noopener noreferrer"
+		data-lightbox-trigger
+		aria-label={`${project.title} — ${inspectLabel}`}
+		class="project-frame-link image-frame block w-full cursor-zoom-in rounded-[8px] border-0 bg-[var(--plate-canvas)] p-0 text-start"
+	>
+		{
+			hasMobileVariant ? (
+				<picture>
+					<source
+						media="(max-width: 639px)"
+						srcset={initialFrame?.mobileSrc ?? project.image}
+						data-frame-mobile-source
+					/>
+					<img
+						src={project.image}
+						alt={project.imageAlt ?? project.title}
+						width={imgWidth}
+						height={imgHeight}
+						loading={eager ? "eager" : "lazy"}
+						fetchpriority={eager ? "high" : undefined}
+						decoding="async"
+						data-frame-img
+						class="project-img aspect-[16/10] w-full rounded-[8px] object-cover"
+					/>
+				</picture>
+			) : (
+				<img
+					src={project.image}
+					alt={project.imageAlt ?? project.title}
+					width={imgWidth}
+					height={imgHeight}
+					loading={eager ? "eager" : "lazy"}
+					fetchpriority={eager ? "high" : undefined}
+					decoding="async"
+					data-frame-img
+					class="project-img aspect-[16/10] w-full rounded-[8px] object-cover"
+				/>
+			)
+		}
+	</a>
+
+	{
+		frames.length > 1 && initialFrame && (
+			<div class={toolbarBreakClass}>
+				<div data-js-only="gallery" class="segmented-track w-fit max-w-full min-w-0 overflow-x-auto" role="group" aria-label={project.title}>
+					{frames.map((frame, frameIdx) => (
+						<button
+							type="button"
+							data-frame-tab
+							data-src={frame.src}
+							data-full-src={frame.fullSrc ?? frame.src}
+							data-width={frame.width}
+							data-height={frame.height}
+							data-full-width={frame.fullWidth ?? frame.width}
+							data-full-height={frame.fullHeight ?? frame.height}
+							data-mobile-src={frame.mobileSrc ?? frame.src}
+							data-alt={frame.alt}
+							data-caption={frame.caption}
+							data-caption-ltr={frame.captionLtr ? "true" : "false"}
+							aria-pressed={frameIdx === 0 ? "true" : "false"}
+							class="frame-tab pressable inline-flex min-h-[44px] shrink-0 cursor-pointer items-center rounded-[6px] px-2 text-xs font-medium whitespace-nowrap sm:px-2.5 sm:pointer-fine:min-h-[30px]"
+						>
+							{frame.label}
+						</button>
+					))}
+				</div>
+
+				<button
+					type="button"
+					data-js-only="gallery"
+					data-lightbox-open
+					aria-haspopup="dialog"
+					aria-label={`${expandLabel} — ${project.title}`}
+					title={expandLabel}
+					class:list={[
+						"surface-ring btn-secondary pressable inline-flex h-[46px] w-[46px] shrink-0 cursor-pointer items-center justify-center justify-self-end rounded-lg text-[var(--ink-2)] sm:pointer-fine:h-[34px] sm:pointer-fine:w-[34px]",
+						expandOrderClass,
+					]}
+				>
+					<Icon
+						name="ph:arrows-out-simple"
+						class="h-4 w-4 sm:pointer-fine:h-3.5 sm:pointer-fine:w-3.5"
+						aria-hidden="true"
+					/>
+				</button>
+
+				<span
+					data-frame-caption-wrap
+					title={initialFrame.caption}
+					aria-live="polite"
+					class:list={[
+						"col-span-2 px-1 pb-0.5 text-xs text-[var(--ink-2)]",
+						captionOrderClass,
+						(!isRtl || initialFrame.captionLtr) && "font-mono",
+					]}
+				>
+					<bdi dir={initialFrame.captionLtr ? "ltr" : isRtl ? "rtl" : "ltr"} data-frame-caption-text>
+						{initialFrame.caption}
+					</bdi>
+				</span>
+
+				{/* No-JS direct access to every alternate full-resolution capture (replaced by JS gallery tabs once gallery-ready) */}
+				<ul class="no-js-gallery-only col-span-2 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-[var(--ink-3)]">
+					{frames.map((frame) => (
+						<li>
+							<a
+								href={frame.fullSrc ?? frame.src}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-link inline-flex min-h-[44px] items-center text-[var(--ink-2)] underline decoration-[var(--hairline-strong)] underline-offset-4 sm:pointer-fine:min-h-0"
+							>
+								{frame.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		)
+	}
+</div>

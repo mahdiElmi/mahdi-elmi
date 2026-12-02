@@ -1,0 +1,24 @@
+---
+import "../styles/fonts-en.css";
+import ibmPlexMono400Url from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url";
+import ibmPlexMono600Url from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2?url";
+import newsreaderItalicUrl from "@fontsource/newsreader/files/newsreader-latin-400-italic.woff2?url";
+import newsreaderLatinUrl from "@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url";
+import ibmPlexSansLatinUrl from "@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url";
+import PortfolioPage from "../components/PortfolioPage.astro";
+import { PORTFOLIO_CONTENT } from "../data/portfolio";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const content = PORTFOLIO_CONTENT.en;
+const preloadFonts = [
+	newsreaderLatinUrl,
+	newsreaderItalicUrl,
+	ibmPlexSansLatinUrl,
+	ibmPlexMono400Url,
+	ibmPlexMono600Url,
+];
+---
+
+<BaseLayout content={content} preloadFonts={preloadFonts}>
+	<PortfolioPage content={content} />
+</BaseLayout>
